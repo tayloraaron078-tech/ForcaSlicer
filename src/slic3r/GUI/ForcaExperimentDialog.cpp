@@ -12,6 +12,7 @@
 #include "PartPlate.hpp"
 #include "Tab.hpp"
 #include "Plater.hpp"
+#include "Operations/Outcome.hpp" // Ops::Prompts
 #include "format.hpp"
 #include "Widgets/Label.hpp"
 #include "libslic3r/BoundingBox.hpp"
@@ -513,7 +514,7 @@ private:
         plan.title = title;
 
         // A new project (the usual "save changes?" question first). Copy A keeps the presets' value as it is after that.
-        if (p->new_project(false, false, from_u8(plan.title)) == wxID_CANCEL)
+        if (p->new_project(Ops::Prompts::Ask, false, from_u8(plan.title)) == wxID_CANCEL)
             return;
         plan.baseline = forca_experiment_current_value(wxGetApp().preset_bundle->full_config(), m_key);
         plan.shown    = { into_u8(shown(plan.baseline)) };

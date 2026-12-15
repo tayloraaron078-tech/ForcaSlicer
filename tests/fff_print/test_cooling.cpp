@@ -20,6 +20,7 @@
 #include "libslic3r/Print.hpp"
 #include "libslic3r/PrintConfig.hpp"
 #include "libslic3r/Config.hpp"
+#include "libslic3r/ExtrusionEntity.hpp"
 #include "libslic3r/GCode/GCodeProcessor.hpp"
 #include "libslic3r/GCodeReader.hpp"
 #include "libslic3r/Model.hpp"
@@ -53,6 +54,22 @@ TEST_CASE("Cooling consumes its internal speed markers", "[Cooling]")
 {
     const std::string gcode = slice({ cube(20) }, { { "layer_height", 0.2 } });
     CHECK(gcode.find(";_EXTRUDE_SET_SPEED") == std::string::npos);
+}
+
+// A raft prints support interface while the fan is held off, which ignores the interface fan.
+TEST_CASE("Cooling consumes the support interface fan markers while the fan is held off", "[Cooling][Regression]")
+{
+    const std::string gcode = slice({ cube(20) }, {
+        { "layer_height",                        0.2 },
+        { "enable_support",                      true },
+        { "raft_layers",                         3 },
+        { "support_material_interface_fan_speed", 50 },
+        { "cooling",                             true },
+        { "close_fan_the_first_x_layers",        5 },
+    });
+    REQUIRE(gcode.find(GCodeProcessor::reserved_tag(GCodeProcessor::ETags::Role) + ExtrusionEntity::role_to_string(erSupportMaterialInterface)) !=
+            std::string::npos);
+    CHECK(gcode.find(";_SUPP_INTERFACE_FAN") == std::string::npos);
 }
 
 TEST_CASE("Arc fitting remains active with overhang fan control", "[Cooling][Regression]")
@@ -534,9 +551,10 @@ TEST_CASE("Both tools of a layer get the fan speed of the whole layer's time", "
     REQUIRE(two_tools.fans.size() == 50);
     int checked = 0;
     for (size_t layer = 5; layer < 45; ++layer) {
-        // A layer with nothing but the tool change's pair of commands: the old tool's speed, repeated for the new tool.
+        // The tool change's pair of commands comes first: the old tool's speed, repeated for the new tool. A third one,
+        // at the layer's end, sets the next layer's speed where that differs.
         const std::vector<int> &fans = two_tools.fans[layer];
-        if (fans.size() != 2)
+        if (fans.size() < 2)
             continue;
         ++checked;
         CAPTURE(layer, two_tools.times[layer]);

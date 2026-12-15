@@ -34,8 +34,47 @@ at the nozzle axis, because nonplanar paths put the centre of the flat tip on
 the surface, and lowers every ring by `printhead_clearance_margin`. With the
 cone unset the outline is empty and nothing nonplanar is planned.
 
+Two rings are not enough for every head. A long nozzle has a hex whose flat
+underside sits a couple of millimetres above the tip, then nothing until the
+sock far above; a cone drawn from the hex corner to the sock corner would call
+half of that free space blocked. `printhead_outline` takes the rings directly as
+"radius x height" points and, when set, replaces the cone and body values. Two
+points at the same radius are a vertical step; the rings keep their given order
+there (a stable sort), so the lower point comes first and `height_at()` reports
+the lower side at the step itself. The margin lowers every point the same way.
+
 `nozzle_tip_diameter` is the flat of the tip. It does not enter the clearance;
 the paths use it (see "The flat tip").
+
+## Checking a finished toolpath
+
+The features above plan where the nozzle may go from the layers. A path that is
+not planned from layers - one designed point by point, or a G-code file from
+another program - can only be checked after the fact.
+`check_toolpath_clearance()` (`ToolpathClearance.hpp`) takes the moves in print
+order and asks, for every position the nozzle passes (sampled every `step` mm),
+whether plastic printed earlier stands inside the outline. Printed plastic is
+taken to stand as high as the tip was when it laid it.
+
+Speed comes from where plastic can be. Points are kept in columns as wide as the
+outline's last ring, and inside a column in 1 mm bands of height; a query reads
+only the nine columns around the nozzle and only the bands above the tip, and
+skips a column whose tallest point is not above it. Nearly all of a print is
+below the nozzle, so it is never read.
+
+Two things are excused only when the caller says so: a path that fuses a new
+strand onto earlier plastic presses into it on purpose (`stitch_radius`,
+`stitch_depth`). Plastic beyond the last ring is not checked; there the
+printer's extruder clearance settings apply. An empty outline checks nothing.
+
+The asymmetry this check finds is the rule designed paths are built on: a path
+may climb at any angle, because what it just printed is below the nozzle, but
+coming down, the plastic just laid stands above the tip and must stay under the
+outline.
+
+`toolpath_stats()` reports the slopes, the fastest Z movement and the extent of
+the path; `limit_feedrate_by_z()` gives the feed rate that keeps a move's Z part
+under a limit.
 
 ## Chains of steps
 

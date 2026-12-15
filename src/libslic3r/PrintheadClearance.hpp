@@ -24,7 +24,8 @@ public:
 
     PrintheadProfile() = default;
     // Rings in any order; they are sorted by radius. A ring may be lower than one nearer the axis: a fan duct
-    // beside the nozzle hangs lower than the top of the nozzle's cone.
+    // beside the nozzle hangs lower than the top of the nozzle's cone. Two rings at the same radius are a vertical
+    // step (the flat underside of a nozzle hex): they keep their given order, lower first for a step up.
     explicit PrintheadProfile(std::vector<Ring> rings);
 
     // A plain nozzle: a flat tip of `tip_radius`, a cone widening to `cone_radius` at `cone_height` above the tip,
@@ -33,7 +34,8 @@ public:
     static PrintheadProfile cone(double tip_radius, double cone_radius, double cone_height, double body_radius = 0., double body_height = 0.);
 
     // The outline from the printer's settings, lowered by the clearance margin and starting at the nozzle's axis.
-    // Empty while the nozzle cone is not set: the outline is not known.
+    // The outline points (printhead_outline) win when set; otherwise the nozzle cone and body values build it.
+    // Empty while neither is set: the outline is not known.
     static PrintheadProfile from_config(const PrintConfig &config);
 
     bool empty() const { return m_rings.empty(); }

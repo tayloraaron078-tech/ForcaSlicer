@@ -1,7 +1,7 @@
 # Forca Slicer — Changelog
 
-All notable changes Forca makes on top of its OrcaSlicer base (the `2.5.0-dev` line, merged up to `main`
-`7ac46c9a61` on 2026-10-31; originally pinned at `c0c2cc5068`). OrcaSlicer's own changes are not listed here — see the
+All notable changes Forca makes on top of its OrcaSlicer base (OrcaSlicer's `main`, merged up to
+`4ef8f91024` on 2026-12-14; originally pinned at `c0c2cc5068`). OrcaSlicer's own changes are not listed here — see the
 [OrcaSlicer releases](https://github.com/OrcaSlicer/OrcaSlicer/releases).
 
 Forca has its own version number from `0.1.0-alpha.1` on. Entries up to the first public alpha are grouped by date,
@@ -13,6 +13,45 @@ repository; the public repository starts with Forca `0.1.0-alpha.1` as one commi
 (OrcaSlicer's own commits, such as `8c03985818`, are in it.)
 
 ## Unreleased
+
+## 0.1.0-alpha.13 — 2026-12-15
+
+### Added
+- **Printhead outline points** (Printer settings > Basic information > Printhead outline, Expert): describe the head
+  around the nozzle as points "radius x height", for example `0x0, 4.05x2, 4.05x11.5, 9.9x11.5` for a long nozzle
+  whose hex underside is 2 mm above the tip and whose sock is 11.5 mm up. Two points at the same radius make a
+  vertical step. When set, they replace the nozzle cone and printhead body values, so a long nozzle is no longer
+  modelled as one slanted cone up to the sock: nonplanar features can work much taller surfaces next to it.
+- **Add MD5 checksum line** (Printer settings > Basic information > Advanced): starts exported and uploaded G-code with
+  the `; MD5:` line that Flashforge Adventurer 5M firmware with the Forge-X mod checks before printing. It is added
+  after post-processing scripts, replacing one a script may have written. Off by default.
+- **Designed toolpaths, Python engine:** a Python script can now design a print as the nozzle's own path (no model,
+  no slicing) and have Forca write the G-code for the selected printer and filament: start and end G-code,
+  temperatures, flow ratio, Z offset, a Z speed limit and the MD5 line are added, and the whole path is checked
+  against the printhead outline first. `orca.host.toolpath` in the plugin API; three templates come with Forca in
+  `resources/toolpath_templates`: an S-bend tube with tilting layers, a crown vase with rippled layers and a wavy rim,
+  and a lattice squeeze toy with a springy waist printed in the air.
+- **Designed toolpaths on the plate:** right-click the plate > Add designed toolpath... picks a template, sets its
+  numbers and checks the result (size, plastic, time, printhead check) before putting it on the plate, shown as the
+  outline of its path. Toolpath parameters... on the object changes it. Slicing its plate prints the path itself where
+  the object stands, with the usual preview, export and upload. It prints alone on its plate and can be moved and turned
+  but not scaled.
+
+### Changed
+- **Calibration Wizard, flow ratio by weight:** the result line now reads "Flow ratio: <current> (current) →
+  <new> (new = expected / measured)", so the current and the new value are no longer easy to mix up.
+
+### Fixed
+- **Crash on Print with Before you print on** (since alpha.11): a model with a triangular island in any
+  layer crashed Forca when the print dialog opened, because measuring that island's width read an empty outline.
+  Turning off Before you print (or the print journal) worked around it.
+- **Merged OrcaSlicer up to `main` `4ef8f91024` (2026-12-14)**: a global surface fill and the Contour Concentric
+  pattern, Bottom surface expansion and Only one wall on bottom surfaces, an interactive editor for the small area flow
+  compensation model, a planar fill mode for the painting tools' bucket fill, spiral vase in height range modifiers,
+  printer web interfaces in the Device sidebar, filament slots independent of the toolhead count, a customizable
+  toolbar (Forca's Support Interface Regions tool is on it), Run Script and Action Replay in the File menu, a reworked
+  Preferences dialog (Forca's own settings stay in it), new filament and printer profiles, and many fixes. OrcaSlicer
+  also took the Happy Hare filament fix Forca carried for issue #3, and now keeps a Moonraker printer's port itself.
 
 ## 0.1.0-alpha.12 — 2026-11-22
 

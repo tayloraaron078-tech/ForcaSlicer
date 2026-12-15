@@ -40,8 +40,8 @@ they ended, with camera pictures, as long as Forca is open and can reach the pri
 - **A printer on another port** (for example a KX-Bridge on 7125) keeps its port after the first connection.
 - **Clearer logs:** when a connection, lane data or Happy Hare query fails, the log names the address, which server
   answered and the start of its reply (never the API key).
-- **Filament sync from Happy Hare and Moonraker lane data** (experimental) includes an OrcaSlicer fix that isn't in
-  OrcaSlicer yet, for Happy Hare printers whose lane data is still empty. A lane picks its preset by the lane's
+- **Filament sync from Happy Hare and Moonraker lane data** (experimental) includes an OrcaSlicer fix (now part of
+  OrcaSlicer itself) for Happy Hare printers whose lane data is still empty. A lane picks its preset by the lane's
   filament id, as in OrcaSlicer; without one, by its material. On some set-ups (KX-Bridge), filaments can still land in the wrong slots or come in as generic
   presets.
 

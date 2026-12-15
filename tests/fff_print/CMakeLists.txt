@@ -8,12 +8,14 @@ add_executable(${_TEST_NAME}_tests
 	test_calib.cpp
 	test_conflict_checker.cpp
 	test_cooling.cpp
+	test_designed_toolpath.cpp
 	test_extrusion_entity.cpp
 	test_extrusion_processor.cpp
 	test_exclusion_volumes.cpp
 	test_fan_mover.cpp
 	test_fill.cpp
 	test_flow.cpp
+	test_small_area_infill_flow_compensation.cpp
 	test_gcode_processor.cpp
 	test_gcode_statistics.cpp
 	test_gcode_timing.cpp

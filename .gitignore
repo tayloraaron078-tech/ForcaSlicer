@@ -59,3 +59,6 @@ __pycache__/
 /log_iotc.txt
 docs/superpowers/
 ctest_results.xml
+.superpowers/
+docs/sf-plan/
+compile_commands.json

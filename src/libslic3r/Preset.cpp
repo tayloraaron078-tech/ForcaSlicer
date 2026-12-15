@@ -300,7 +300,7 @@ static const std::unordered_map<std::string, std::string> pre_family_model_map {
 
 // Orca: update_diff_values_to_child_config() only fills the parent's variant slots, so grow a printer
 // parent to the child's extruder count first.
-static void extend_parent_extruders_to_child(DynamicPrintConfig& parent_config, const DynamicPrintConfig& child_config, Preset::Type type)
+void extend_parent_extruders_to_child(DynamicPrintConfig& parent_config, const DynamicPrintConfig& child_config, Preset::Type type)
 {
     if (type != Preset::TYPE_PRINTER)
         return;
@@ -373,7 +373,7 @@ void extend_default_config_length(DynamicPrintConfig& config, const bool set_nil
 
 // Inherited per-variant printer vectors keep the parent's length; pad them up to this config's
 // variant count. Never truncates, so a longer child vector is left alone.
-static void pad_printer_variant_vectors(DynamicPrintConfig &config)
+void pad_printer_variant_vectors(DynamicPrintConfig &config)
 {
     const auto *variants = config.option<ConfigOptionStrings>("printer_extruder_variant");
     if (variants == nullptr || variants->values.empty())
@@ -571,6 +571,9 @@ void Preset::normalize(DynamicPrintConfig &config)
             // Loaded the FFF Printer settings. Verify, that all extruder dependent values have enough values.
             config.set_num_extruders((unsigned int) n);
         }
+        // A project may hold more filaments than the printer has nozzles.
+        if (auto* filament_diameter = dynamic_cast<const ConfigOptionFloats*>(config.option("filament_diameter")))
+            n = std::max(n, filament_diameter->values.size());
     }
 
     if (config.option("filament_diameter") != nullptr) {
@@ -602,12 +605,70 @@ void Preset::normalize(DynamicPrintConfig &config)
     handle_legacy_sla(config);
 }
 
+// Append the references that are not present yet, keeping the order.
+static void append_plugin_refs(std::vector<std::string> &refs, const std::vector<std::string> &added)
+{
+    for (const std::string &ref : added)
+        if (std::find(refs.begin(), refs.end(), ref) == refs.end())
+            refs.push_back(ref);
+}
+
+// A printer preset written before the printer manifest key existed stores its plugin references under
+// the process preset's key, "plugins". That key is not a printer option, so loading would report and
+// strip the references; rename them here instead, before the validation below. Only a printer config
+// has the target key, so the caller checks that first: a print or filament config carries "plugins"
+// as its own manifest and must keep it.
+// Returns true when they were moved, so the validation does not report the key it renamed.
+static bool migrate_legacy_printer_plugin_manifest(DynamicPrintConfig &config)
+{
+    const auto *legacy   = config.option<ConfigOptionStrings>("plugins");
+    auto       *manifest = config.option<ConfigOptionStrings>("printer_plugins");
+    if (legacy == nullptr || manifest == nullptr)
+        return false;
+    // Merge, not replace: a child preset's file holds only the references it added, while the parent's
+    // manifest already sits in the config this one was built from.
+    append_plugin_refs(manifest->values, legacy->values);
+    config.erase("plugins");
+    return true;
+}
+
+// A child preset's file may hold the plugin references it adds under the process preset's "plugins"
+// (written before the printer manifest key existed). That key is not a printer option, so a merge
+// against the parent drops it; the caller takes the values out before the merge and appends them after.
+static std::vector<std::string> take_legacy_printer_plugin_manifest(DynamicPrintConfig &config, Preset::Type type)
+{
+    if (type != Preset::TYPE_PRINTER)
+        return {};
+    auto *legacy = config.option<ConfigOptionStrings>("plugins");
+    if (legacy == nullptr)
+        return {};
+    std::vector<std::string> refs = std::move(legacy->values);
+    config.erase("plugins");
+    return refs;
+}
+
+// Merge, not replace: a child file holds only the references it added, while the parent's manifest
+// already sits in the config the child was built from.
+static void merge_legacy_printer_plugin_manifest(DynamicPrintConfig &config, const std::vector<std::string> &refs)
+{
+    if (refs.empty())
+        return;
+    if (auto *manifest = config.option<ConfigOptionStrings>("printer_plugins", true))
+        append_plugin_refs(manifest->values, refs);
+}
+
 std::string Preset::remove_invalid_keys(DynamicPrintConfig &config, const DynamicPrintConfig &default_config,
                                         const DynamicPrintConfig *added)
 {
+    // Only a printer config has "printer_plugins" in its defaults; a print or filament config that
+    // happens to carry both keys must keep "plugins", its own manifest.
+    const bool migrated_plugins = default_config.has("printer_plugins") && migrate_legacy_printer_plugin_manifest(config);
+
     std::string incorrect_keys;
     for (const std::string &key : (added != nullptr ? *added : config).keys())
         if (! default_config.has(key)) {
+            if (migrated_plugins && key == "plugins")
+                continue;
             if (incorrect_keys.empty())
                 incorrect_keys = key;
             else {
@@ -855,7 +916,10 @@ bool Preset::save(DynamicPrintConfig* parent_config)
     }
 
     std::ostringstream json;
-    to_save->save_to_json(json, bare_name, from_str, this->version.to_string());
+    // A diff holds only the options this preset changes, so the manifest is derived from the full config:
+    // it also holds the references the preset inherits from its parent.
+    const ConfigBase *manifest_source = parent_config != nullptr ? &this->config : nullptr;
+    to_save->save_to_json(json, bare_name, from_str, this->version.to_string(), false, manifest_source);
 
     InstanceLock instance_lock(user_presets_lock_path());
     boost::filesystem::create_directories(fs::path(this->file).parent_path());
@@ -886,8 +950,10 @@ void Preset::reload(Preset const &parent)
     try {
         InstanceLock instance_lock(user_presets_lock_path());
         ConfigSubstitutions                config_substitutions = config.load_from_json(file, substitution_rule, key_values, reason);
+        const std::vector<std::string>     legacy_plugin_refs   = take_legacy_printer_plugin_manifest(config, this->type);
         this->config = parent.config;
         this->config.apply(std::move(config));
+        merge_legacy_printer_plugin_manifest(this->config, legacy_plugin_refs);
     } catch (const std::exception &err) {
         BOOST_LOG_TRIVIAL(error) << boost::format("Failed loading the user-config file: %1%. Reason: %2%") % file % err.what();
     }
@@ -1254,6 +1320,11 @@ static std::vector<std::string> s_Preset_print_options{
     "spiral_mode_max_xy_smoothing",
     "spiral_starting_flow_ratio",
     "spiral_finishing_flow_ratio",
+    "range_spiral_mode",
+    "range_spiral_mode_smooth",
+    "range_spiral_max_xy_smoothing",
+    "range_spiral_starting_flow_ratio",
+    "range_spiral_finishing_flow_ratio",
     "slicing_mode",
     "top_shell_layers",
     "top_shell_thickness",
@@ -1296,9 +1367,14 @@ static std::vector<std::string> s_Preset_print_options{
     "top_surface_expansion",
     "top_surface_expansion_margin",
     "top_surface_expansion_direction",
+    "bottom_surface_expansion",
+    "bottom_surface_expansion_margin",
+    "bottom_surface_expansion_direction",
     "bottom_surface_pattern",
     "top_surface_fill_order",
     "bottom_surface_fill_order",
+    "top_surface_global_fill",
+    "bottom_surface_global_fill",
     "infill_direction",
     "solid_infill_direction",
     "top_layer_direction",
@@ -1507,6 +1583,7 @@ static std::vector<std::string> s_Preset_print_options{
     "top_solid_infill_flow_ratio",
     "bottom_solid_infill_flow_ratio",
     "only_one_wall_first_layer",
+    "only_one_wall_bottom",
     "print_flow_ratio",
     "seam_gap",
     "set_other_flow_ratios",
@@ -1700,7 +1777,7 @@ static std::vector<std::string> s_Preset_machine_limits_options {
 
 static std::vector<std::string> s_Preset_printer_options {
     "printer_technology",
-    "printable_area", "extruder_printable_area", "support_parallel_printheads", "parallel_printheads_count", "parallel_printheads_bed_exclude_areas", "bed_exclude_area","bed_custom_texture", "bed_custom_model", "build_plate_tilt_x", "build_plate_tilt_y", "belt_printer", "belt_printer_infinite_y",
+    "printable_area", "extruder_printable_area", "support_parallel_printheads", "parallel_printheads_count", "parallel_printheads_bed_exclude_areas", "bed_exclude_area","bed_custom_texture", "bed_custom_model", "printer_asset_plugins", "printer_plugins", "build_plate_tilt_x", "build_plate_tilt_y", "belt_printer", "belt_printer_infinite_y",
     "belt_slice_rotation", "belt_slice_rotation_angle",
     "gcode_remap_x", "gcode_remap_y", "gcode_remap_z",
     "belt_frame_tilt_decouple", "belt_frame_tilt_angle",
@@ -1712,7 +1789,7 @@ static std::vector<std::string> s_Preset_printer_options {
     "single_extruder_multi_material", "manual_filament_change", "file_start_gcode", "machine_start_gcode", "machine_end_gcode", "before_layer_change_gcode", "printing_by_object_gcode", "layer_change_gcode", "time_lapse_gcode", "wrapping_detection_gcode", "change_filament_gcode", "change_extrusion_role_gcode",
     "printer_model", "printer_variant", "printer_extruder_id", "printer_extruder_variant", "extruder_variant_list", "default_nozzle_volume_type",
     "printable_height", "extruder_printable_height", "extruder_clearance_radius", "extruder_clearance_height_to_lid", "extruder_clearance_height_to_rod", "extruder_clearance_dist_to_rod",
-    "nozzle_height", "nozzle_tip_diameter", "nozzle_cone_diameter", "nozzle_cone_height", "printhead_body_distance", "printhead_body_height", "printhead_clearance_margin", "master_extruder_id",
+    "nozzle_height", "nozzle_tip_diameter", "nozzle_cone_diameter", "nozzle_cone_height", "printhead_body_distance", "printhead_body_height", "printhead_clearance_margin", "printhead_outline", "master_extruder_id",
     "default_print_profile", "inherits",
     "scan_first_layer", "enable_power_loss_recovery", "wrapping_detection_layers", "wrapping_exclude_area", "machine_load_filament_time", "machine_unload_filament_time", "machine_tool_change_time", "time_cost", "machine_pause_gcode", "template_custom_gcode",
     "nozzle_type", "nozzle_hrc","auxiliary_fan", "fan_direction", "nozzle_volume","upward_compatible_machine", "z_hop_types", "travel_slope", "retract_lift_enforce","support_chamber_temp_control","support_air_filtration","support_cooling_filter","cooling_filter_enabled","printer_structure","farthest_point_timelapse",
@@ -1726,7 +1803,7 @@ static std::vector<std::string> s_Preset_printer_options {
     "cooling_tube_retraction",
     "cooling_tube_length", "high_current_on_filament_swap", "parking_pos_retraction", "extra_loading_move", "wipe_tower_type", "purge_in_prime_tower", "enable_filament_ramming", "tool_change_on_wipe_tower", "wait_for_temp_on_wipe_tower",
     "z_offset",
-    "disable_m73", "preferred_orientation", "emit_machine_limits_to_gcode", "pellet_modded_printer", "support_multi_bed_types", "use_3mf", "default_bed_type", "bed_mesh_min","bed_mesh_max","bed_mesh_probe_distance", "adaptive_bed_mesh_margin", "enable_long_retraction_when_cut","long_retractions_when_cut","retraction_distances_when_cut",
+    "disable_m73", "gcode_md5_header", "preferred_orientation", "emit_machine_limits_to_gcode", "pellet_modded_printer", "support_multi_bed_types", "use_3mf", "default_bed_type", "bed_mesh_min","bed_mesh_max","bed_mesh_probe_distance", "adaptive_bed_mesh_margin", "enable_long_retraction_when_cut","long_retractions_when_cut","retraction_distances_when_cut",
     "bed_temperature_formula", "nozzle_flush_dataset",
     // IDEX/IQEX (independent X extruder) — printer capability and user-defined modes
     "is_imex", "imex_firmware_managed_zones",
@@ -2025,6 +2102,7 @@ PresetCollection::UserPresetLoad PresetCollection::resolve_user_preset(
         }
         const Preset& default_preset = this->default_preset_for(config);
         if (inherit_preset) {
+            const std::vector<std::string> legacy_plugin_refs = take_legacy_printer_plugin_manifest(config, m_type);
             preset.config = inherit_preset->config;
             preset.filament_id = inherit_preset->filament_id;
             const std::vector<std::string> child_variants = Preset::extruder_variants(m_type, config);
@@ -2032,6 +2110,7 @@ PresetCollection::UserPresetLoad PresetCollection::resolve_user_preset(
             extend_default_config_length(config, false, {});
             preset.config.update_diff_values_to_child_config(config, extruder_id_name, extruder_variant_name, *key_set1, *key_set2);
             Preset::restore_nil_items(m_type, preset.config, inherit_preset->config, child_variants, nil_items);
+            merge_legacy_printer_plugin_manifest(preset.config, legacy_plugin_refs);
             pad_printer_variant_vectors(preset.config);
         }
         else {
@@ -2443,11 +2522,13 @@ void PresetCollection::load_project_embedded_presets(std::vector<Preset*>& proje
             }
             const Preset& default_preset = this->default_preset_for(config);
             if (inherit_preset) {
+                const std::vector<std::string> legacy_plugin_refs = take_legacy_printer_plugin_manifest(config, m_type);
                 preset->config = inherit_preset->config;
                 preset->filament_id = inherit_preset->filament_id;
                 extend_parent_extruders_to_child(preset->config, config, m_type);
                 extend_default_config_length(config, false, {});
                 preset->config.update_diff_values_to_child_config(config, extruder_id_name, extruder_variant_name, *key_set1, *key_set2);
+                merge_legacy_printer_plugin_manifest(preset->config, legacy_plugin_refs);
             }
             else if (inherits_value.empty() && m_type == Preset::TYPE_FILAMENT &&
                      config.has("filament_extruder_variant")) {
@@ -2861,8 +2942,11 @@ bool PresetCollection::load_user_preset(std::string name, std::map<std::string, 
 
         extend_default_config_length(cloud_config, false, {});
 
-        if (inherit_preset)
+        if (inherit_preset) {
+            const std::vector<std::string> legacy_plugin_refs = take_legacy_printer_plugin_manifest(cloud_config, m_type);
             new_config.update_diff_values_to_child_config(cloud_config, extruder_id_name, extruder_variant_name, *key_set1, *key_set2);
+            merge_legacy_printer_plugin_manifest(new_config, legacy_plugin_refs);
+        }
         else{
             new_config.apply(std::move(cloud_config));
             extend_default_config_length(new_config, true, default_preset.config);
@@ -3160,6 +3244,7 @@ std::pair<Preset*, bool> PresetCollection::load_external_preset(
         it = this->find_preset_renamed(original_name);
         found = it != m_presets.end();
     }
+    const bool found_by_name = found;
 
     t_config_option_keys keys;
     DynamicPrintConfig cfg = Preset::load_external_config(m_type, this->default_preset_for(combined_config).config, combined_config, different_settings_list,
@@ -3179,6 +3264,11 @@ std::pair<Preset*, bool> PresetCollection::load_external_preset(
             }
             return nullptr;
         }, &keys);
+    // A project stores no filament compatible lists and a process's only as print_compatible_printers, so cfg fills a missing list from the default or parent preset, which is not applied over an existing preset.
+    if (m_type == Preset::TYPE_FILAMENT || (m_type == Preset::TYPE_PRINT && found_by_name && !combined_config.has("compatible_printers")))
+        keys.erase(std::remove_if(keys.begin(), keys.end(),
+                                  [](const std::string &key) { return key == "compatible_printers" || key == "compatible_prints"; }),
+                   keys.end());
     std::string                 &inherits = Preset::inherits(cfg);
 
     //BBS: add config related logs
@@ -3279,6 +3369,9 @@ std::pair<Preset*, bool> PresetCollection::load_external_preset(
             // There is a profile with the same name already loaded. Should we update the "inherits" field?
             inherits = it->vendor ? it->name : it->inherits();
         }
+        // The new preset built from cfg copies compatible_printers and compatible_prints from the filament the project names, since the project does not store them.
+        if (m_type == Preset::TYPE_FILAMENT && found_by_name)
+            cfg.apply_only(it->config, {"compatible_printers", "compatible_prints"});
     }
 
     // The external preset does not match an internal preset, load the external preset.
@@ -3555,9 +3648,13 @@ std::map<std::string, std::vector<Preset const *>> PresetCollection::get_filamen
 }
 
 //BBS: add project embedded preset logic
+PresetCollection::BeforeSaveFn PresetCollection::s_before_save_fn;
+
 void PresetCollection::save_current_preset(const std::string &new_name, bool detach, bool save_to_project, Preset* _curr_preset)
 {
     Preset curr_preset = _curr_preset ? *_curr_preset : m_edited_preset;
+    if (s_before_save_fn)
+        s_before_save_fn(m_type, curr_preset.config, this->get_selected_preset().config);
     //BBS: add lock logic for sync preset in background
     std::string final_inherits;
     lock();

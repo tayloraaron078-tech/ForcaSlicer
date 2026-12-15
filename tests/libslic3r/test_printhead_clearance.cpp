@@ -118,6 +118,48 @@ TEST_CASE("The clearance margin lowers the printhead outline", "[PrintheadCleara
     CHECK(PrintheadProfile::from_config(config).empty());
 }
 
+TEST_CASE("Outline points describe a printhead with a step", "[PrintheadClearance]")
+{
+    // The AD5M long nozzle: the hex's flat underside 2 mm above the tip out to its corners (4.05 mm), nothing else
+    // below the sock, which is 11.5 mm up out to 9.9 mm.
+    FullPrintConfig config = FullPrintConfig::defaults();
+    config.printhead_clearance_margin.value = 0.;
+    config.printhead_outline.values = { Vec2d(0., 0.), Vec2d(4.05, 2.), Vec2d(4.05, 11.5), Vec2d(9.9, 11.5) };
+    const PrintheadProfile head = PrintheadProfile::from_config(config);
+    REQUIRE_FALSE(head.empty());
+    // Up to the hex corner the outline is the cone; at the step the lower side counts; past it the sock.
+    CHECK_THAT(head.height_at(2.025), WithinAbs(1., 1e-9));
+    CHECK_THAT(head.height_at(4.05), WithinAbs(2., 1e-9));
+    CHECK_THAT(head.height_at(4.06), WithinAbs(11.5, 1e-9));
+    CHECK_THAT(head.height_at(30.), WithinAbs(11.5, 1e-9));
+    // Material 5 mm tall only has to stay out from under the hex, not under a cone running up to the sock corner.
+    CHECK_THAT(head.keep_out_radius(5.), WithinAbs(4.05, 1e-9));
+    // The steepest slope is set by the hex corner (2 mm over 4.05 mm), however tall the surface is below the sock.
+    CHECK_THAT(degrees(head.max_slope(2.)), WithinAbs(degrees(std::atan2(2., 4.05)), 0.01));
+    CHECK_THAT(degrees(head.max_slope(10.)), WithinAbs(degrees(std::atan2(2., 4.05)), 0.01));
+    CHECK_THAT(head.max_slope(12.), WithinAbs(0., 1e-12));
+}
+
+TEST_CASE("Outline points replace the cone values and keep the margin", "[PrintheadClearance]")
+{
+    FullPrintConfig config = FullPrintConfig::defaults();
+    config.nozzle_cone_diameter.value       = 11.;
+    config.nozzle_cone_height.value         = 2.;
+    config.printhead_clearance_margin.value = 0.2;
+    const PrintheadProfile cone = PrintheadProfile::from_config(config);
+    // Points given out of order still make the same outline; the margin lowers every point.
+    config.printhead_outline.values = { Vec2d(9.9, 11.5), Vec2d(0., 0.), Vec2d(4.05, 2.), Vec2d(4.05, 11.5) };
+    const PrintheadProfile head = PrintheadProfile::from_config(config);
+    CHECK_THAT(head.height_at(4.05), WithinAbs(1.8, 1e-9));
+    CHECK_THAT(head.max_surface_height(), WithinAbs(11.3, 1e-9));
+    // The cone values (an 11 mm cone 2 mm up) would say 1.8 mm here; the points say the sock.
+    CHECK_THAT(cone.height_at(5.5), WithinAbs(1.8, 1e-9));
+    CHECK_THAT(head.height_at(5.5), WithinAbs(11.3, 1e-9));
+    // Points that never rise above the margin leave no outline.
+    config.printhead_outline.values = { Vec2d(0., 0.), Vec2d(5., 0.1) };
+    CHECK(PrintheadProfile::from_config(config).empty());
+}
+
 TEST_CASE("Printed material must stay farther from the nozzle the higher it stands", "[PrintheadClearance]")
 {
     // The cone with a fan duct 15 mm away, 2 mm above the tip: lower than the top of the cone.

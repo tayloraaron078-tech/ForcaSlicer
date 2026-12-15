@@ -25,6 +25,7 @@ outline** group in the printer settings (**Basic information**, Advanced mode):
 | Distance to printhead body | From the centre of the nozzle to the nearest part that hangs low beside it: a fan duct, the shroud or the heater block. |
 | Printhead body height | How far above the tip that lowest part is. |
 | Printhead clearance margin | Extra distance kept on top of the outline, for measuring error (0.2 mm by default). |
+| Printhead outline points | Optional (Expert mode), for a head the values above can't describe, such as a long nozzle: points `radius x height` from the tip up, for example `0x0, 4.05x2, 4.05x11.5, 9.9x11.5`. Two points at the same radius make a vertical step. When set, they replace the cone and body values. |
 
 With **Nozzle cone diameter** at 0 the outline is unknown, and both options do nothing. The Flashforge Adventurer 5M
 0.4 and 0.6 profiles have it filled in. On that printer the nozzle can follow slopes up to about 18 degrees at the

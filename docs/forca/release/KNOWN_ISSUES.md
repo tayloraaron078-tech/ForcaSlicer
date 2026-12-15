@@ -11,7 +11,7 @@ differently).
 - **Tested mainly on Bambu Lab printers** (mostly an H2S), plus an Elegoo OrangeStorm Giga (Klipper), a Snapmaker U1
   (stock firmware) and a stock Flashforge Adventurer 5M for the non-Bambu printer features. Other brands use OrcaSlicer's own code paths and should
   behave like OrcaSlicer, but haven't been tested with Forca's features.
-- **Built on OrcaSlicer's 2.6.0 development line** (its main branch, merged up to 21 November 2026, after
+- **Built on OrcaSlicer's 2.6.0 development line** (its main branch, merged up to 14 December 2026, after
   OrcaSlicer 2.5.0 was released), not a stable release. OrcaSlicer 2.5.0 calls projects saved in Forca newer and
   suggests an update; they still open.
   Some OrcaSlicer bugs that are fixed in newer Orca builds may still be here. Report them here anyway; we'll check and
@@ -25,6 +25,14 @@ differently).
 - **Print-tested on a Bambu Lab H2S only**, where the pause parks the head. On other printers it runs the printer's
   pause G-code after a retraction and a small lift; whether the head moves away depends on that G-code.
 - Print by object ignores pauses in the middle of a layer.
+
+## Designed toolpaths (new)
+- **Not saved in projects yet:** a designed toolpath object is lost when the project is saved and opened again. Keep
+  its parameters, or export the G-code.
+- Prints from the three templates were tested as standalone scripts on a Flashforge Adventurer 5M (Forge-X, long
+  nozzle) before they moved into Forca; the output matches those scripts. Other printers depend on a correct
+  Printhead outline.
+- The designed-toolpath screens are in English only.
 
 ## Regional support interfaces
 - The top-Z gap is shared by all regions on an object (one gap for all regions; the filament can differ per region).
@@ -46,7 +54,7 @@ differently).
   KX-Bridge): the type and colour come across, but not the bridge's exact filament profile. The sync itself works
   again since 0.1.0-alpha.7 (the printer's port is no longer lost, see
   [#3](https://github.com/tayloraaron078-tech/ForcaSlicer/issues/3)); check the filament list after
-  "Synchronize filament list". The OrcaSlicer fix Forca carries for Happy Hare (not merged upstream yet) is
+  "Synchronize filament list". The Happy Hare fix (now part of OrcaSlicer) is
   untested on Happy Hare MMU hardware.
 - **Flashforge status page:** tested on an Adventurer 5M (firmware 5.1.8). It needs the printer's access code in the
   printer's network settings (API Key / Password). Other Flashforge models with the same local API should work but

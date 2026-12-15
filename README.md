@@ -51,6 +51,9 @@ Orca a great slicer and adds:
     OpenSCAD.
 12. **Filament profile import with a review** — bring filament profiles from OrcaSlicer, Bambu Studio and Forca in,
     see what each one changes first, and repair presets whose base is gone.
+13. **Designed toolpaths (new)** — print a path designed as the nozzle's own moves instead of a sliced model: tilting
+    layers, wavy rims, lattices printed in the air. Pick a template, set its numbers, and Forca checks it against the
+    printhead and writes the G-code for your printer.
 
 Plus a set of smaller changes, listed [at the end of this section](#smaller-changes). Projects (`.3mf`) and
 printer/filament profiles are OrcaSlicer's formats, so your files open in both.
@@ -101,6 +104,14 @@ On a gentle slope, **Nonplanar ironing** irons all the layer steps in one pass t
 printhead's outline in the printer settings, so Forca knows how steep a slope the nozzle can follow without the
 printhead touching the print (filled in for the Flashforge Adventurer 5M), and they warn where a slope is too steep.
 One object per plate, no supports. **[The nonplanar guide](docs/forca/guides/nonplanar.md)**
+
+## Designed toolpaths (new)
+Some prints are better designed as the nozzle's path than sliced from a model: a tube whose layers tilt, a vase with
+rippled layers and a wavy rim, a squeeze toy whose waist is a lattice printed in the air. Right-click the plate >
+**Add designed toolpath...**, pick a template, set its numbers and check the result (size, plastic, time and whether
+the printhead stays clear) before it goes on the plate. Slicing the plate writes that path as G-code for the selected
+printer and filament, with the usual preview, export and upload. Three templates come with Forca; Python plugins can
+design their own (`orca.host.toolpath`). It needs a correct printhead outline, and isn't saved in projects yet.
 
 ## Forca Academy (print journal, off by default)
 Turn it on in **Preferences → Forca Academy** and every print Forca sends gets its own folder in
@@ -188,8 +199,8 @@ Lab's plug-in stays the default, and if it ever crashes Forca, the Device tab of
 - **Toolchangers:** the part fan is set again after every tool change, so the new tool gets it (firmware that
   doesn't carry the fan over left it at the old tool's speed), and a tool parked at its idle temperature heats up
   again when it is picked. The tool change time counts toward the minimum layer time.
-- **Filament sync from Happy Hare and Moonraker lane data** (*experimental*) includes an OrcaSlicer fix that isn't
-  merged upstream yet, for Happy Hare printers whose lane data is still empty; a lane's own filament id picks the preset. On some setups (KX-Bridge) filaments can still land in the wrong slots or come in as generic
+- **Filament sync from Happy Hare and Moonraker lane data** (*experimental*) includes an OrcaSlicer fix, now part of
+  OrcaSlicer itself, for Happy Hare printers whose lane data is still empty; a lane's own filament id picks the preset. On some setups (KX-Bridge) filaments can still land in the wrong slots or come in as generic
   presets; a fix is in testing.
 
 ## Forca AI (experimental, off by default)

@@ -6,12 +6,14 @@
 
 #include "test_helpers.hpp"
 
+#include "libslic3r/BoundingBox.hpp"
 #include "libslic3r/Config.hpp"
 #include "libslic3r/ForcaPrintRisk.hpp"
 #include "libslic3r/Model.hpp"
 #include "libslic3r/Print.hpp"
 #include "libslic3r/PrintConfig.hpp"
 #include "libslic3r/TriangleMesh.hpp"
+#include "libslic3r/libslic3r.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -119,6 +121,19 @@ TEST_CASE("A pillar standing more than eight times its width is a thin tall risk
     CHECK_FALSE(first(tall, PrintRiskType::ThinTall).supported);
 
     CHECK(count(risks_of({ box(4, 4, 20, 0, 0, 0) }), PrintRiskType::ThinTall) == 0);
+}
+
+TEST_CASE("A part whose slices are triangles gets a width", "[ForcaPrintRisk][Regression]")
+{
+    // An upright prism with a triangular cross-section: every layer is one three-point island. A 2 mm wide triangle
+    // 30 mm tall is a thin tall part.
+    TriangleMesh prism = make_prism(2.f, 30.f, 2.f);
+    prism.rotate_x(float(PI / 2.));
+    prism.translate(-prism.bounding_box().min.cast<float>());
+
+    const std::vector<PrintRisk> risks = risks_of({ prism }, { { "brim_type", "no_brim" } });
+    REQUIRE(count(risks, PrintRiskType::ThinTall) == 1);
+    CHECK(first(risks, PrintRiskType::ThinTall).distance > 0.);
 }
 
 TEST_CASE("A first layer much smaller than the object is a small footprint, held when there is a brim", "[ForcaPrintRisk]")

@@ -2,6 +2,7 @@
 
 #include "libslic3r/Utils.hpp"
 #include "libslic3r/format.hpp"
+#include "libslic3r/GCode/Md5Header.hpp"
 #include "libslic3r_version.h"
 #include "I18N.hpp"
 
@@ -355,7 +356,10 @@ static bool run_post_process_scripts_impl(
     const auto* slicing_pipeline_plugin = config.opt<ConfigOptionStrings>("slicing_pipeline_plugin");
     const bool  have_scripts            = post_process != nullptr && !post_process->values.empty();
     const bool  have_plugins            = slicing_pipeline_plugin != nullptr && !slicing_pipeline_plugin->values.empty();
-    if (!have_scripts && !have_plugins)
+    // Forca: the MD5 checksum line some firmware checks goes on last, over whatever the scripts and plugins changed.
+    const auto* md5_header              = config.opt<ConfigOptionBool>("gcode_md5_header");
+    const bool  have_md5                = md5_header != nullptr && md5_header->value;
+    if (!have_scripts && !have_plugins && !have_md5)
         return false;
 
     std::string path;
@@ -504,6 +508,8 @@ static bool run_post_process_scripts_impl(
         if (have_plugins) {
             run_post_process_plugins(*slicing_pipeline_plugin, config.opt<ConfigOptionStrings>("plugins"), path, host, output_name, config);
         }
+        if (have_md5)
+            add_gcode_md5_header(path);
     } catch (...) {
         remove_output_name_file();
         delete_copy();

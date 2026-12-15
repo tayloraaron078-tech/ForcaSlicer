@@ -1518,15 +1518,15 @@ void ForcaCalibrationWizard::launch_calib(const Calib_Params& launch_params, boo
     Calib_Params params = launch_params;
     params.filament_id  = selected_filament_slot();
     if (m_cal == Cal::Temperature)
-        m_plater->calib_temp(params, skip_confirm);
+        m_plater->calib_temp(params, forca_prompts(skip_confirm));
     else if (m_cal == Cal::MaxVolSpeed)
-        m_plater->calib_max_vol_speed(params, skip_confirm);
+        m_plater->calib_max_vol_speed(params, forca_prompts(skip_confirm));
     else if (m_cal == Cal::FlowRate && flow_is_weight())
         launch_weight_plate(skip_confirm);
     else if (m_cal == Cal::FlowRate) // m_flow_pass: classic coarse/fine, or YOLO Recommended/Perfectionist
-        m_plater->calib_flowrate(flow_is_yolo(), m_flow_pass, ipArchimedeanChords, params.filament_id, 0, skip_confirm);
+        m_plater->calib_flowrate(flow_is_yolo(), m_flow_pass, ipArchimedeanChords, params.filament_id, 0, forca_prompts(skip_confirm));
     else if (m_cal == Cal::Retraction)
-        m_plater->calib_retraction(params, skip_confirm);
+        m_plater->calib_retraction(params, forca_prompts(skip_confirm));
     else if (m_cal == Cal::Shrinkage)
         launch_shrinkage_test(skip_confirm);
     else if (m_cal == Cal::HoleSize)
@@ -1537,7 +1537,7 @@ void ForcaCalibrationWizard::launch_calib(const Calib_Params& launch_params, boo
         // Pass the long-lived member, not the caller's local: PA Pattern keeps a reference to these params and
         // reads it again on later reslices (e.g. opening Preview); a dangling one froze the app.
         m_launched_params = params;
-        m_plater->calib_pa(m_launched_params, skip_confirm);
+        m_plater->calib_pa(m_launched_params, forca_prompts(skip_confirm));
     }
 }
 
@@ -1637,7 +1637,7 @@ void ForcaCalibrationWizard::arm_send_after_slice(bool has_result, int waits)
 
 void ForcaCalibrationWizard::launch_shrinkage_test(bool skip_confirm)
 {
-    if (m_plater->new_project(skip_confirm, false, _L("Shrinkage test")) == wxID_CANCEL)
+    if (m_plater->new_project(forca_prompts(skip_confirm), false, _L("Shrinkage test")) == wxID_CANCEL)
         return;
     wxGetApp().mainframe->select_tab(TAB_ID_PREPARE);
     // A previous test's calib mode would otherwise keep driving per-layer g-code (e.g. the retraction tower's
@@ -1664,7 +1664,7 @@ void ForcaCalibrationWizard::launch_shrinkage_test(bool skip_confirm)
 
 void ForcaCalibrationWizard::launch_hole_test(bool skip_confirm)
 {
-    if (m_plater->new_project(skip_confirm, false, _L("Hole size test")) == wxID_CANCEL)
+    if (m_plater->new_project(forca_prompts(skip_confirm), false, _L("Hole size test")) == wxID_CANCEL)
         return;
     wxGetApp().mainframe->select_tab(TAB_ID_PREPARE);
     m_plater->get_partplate_list().get_current_fff_print().set_calib_params(Calib_Params()); // see launch_shrinkage_test
@@ -1697,7 +1697,7 @@ void ForcaCalibrationWizard::launch_hole_test(bool skip_confirm)
 
 void ForcaCalibrationWizard::launch_weight_plate(bool skip_confirm)
 {
-    if (m_plater->new_project(skip_confirm, false, _L("Flow weight plate")) == wxID_CANCEL)
+    if (m_plater->new_project(forca_prompts(skip_confirm), false, _L("Flow weight plate")) == wxID_CANCEL)
         return;
     wxGetApp().mainframe->select_tab(TAB_ID_PREPARE);
     m_plater->get_partplate_list().get_current_fff_print().set_calib_params(Calib_Params()); // see launch_shrinkage_test
@@ -1732,7 +1732,7 @@ void ForcaCalibrationWizard::launch_weight_plate(bool skip_confirm)
 
 void ForcaCalibrationWizard::launch_final_check(bool skip_confirm)
 {
-    if (m_plater->new_project(skip_confirm, false, _L("Autodesk FDM Test")) == wxID_CANCEL)
+    if (m_plater->new_project(forca_prompts(skip_confirm), false, _L("Autodesk FDM Test")) == wxID_CANCEL)
         return;
     wxGetApp().mainframe->select_tab(TAB_ID_PREPARE);
     // Orca's bundled handy model (same file as Add > Handy models > Autodesk FDM Test).
@@ -1783,9 +1783,10 @@ void ForcaCalibrationWizard::update_flow_hint()
             formula += wxString::Format(_L("Measured density: %.3f g/cm3 (preset: %.3f)."), density, preset) + "\n";
         }
         if (const double flow = weight_flow_ratio(); flow > 0.)
-            formula += wxString::Format(_L("New flow: expected / measured = %.3f (now %.3f)."), flow, cur_flow);
+            // TRN Flow ratio by weight: the current flow ratio, then the new one (expected weight / measured weight).
+            formula += wxString::Format(_L("Flow ratio: %.3f (current) → %.3f (new = expected / measured)."), cur_flow, flow);
         else
-            formula += wxString::Format(_L("New flow: expected / measured (now %.3f)."), cur_flow);
+            formula += wxString::Format(_L("Flow ratio: %.3f (current). New = expected / measured."), cur_flow);
         m_result_hint->SetLabel(hard_wrap(text, 52) + "\n" + formula);
         // The hint grows by a line once a density is entered: lay out its page and the scrolled wizard, or it's clipped
         // (as on_flow_method_changed does).

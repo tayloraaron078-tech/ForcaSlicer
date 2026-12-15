@@ -3,6 +3,7 @@
 
 #include "libslic3r/calib.hpp"  // Calib_Params, CalibMode
 #include "ForcaCalibrationStore.hpp"
+#include "Operations/Outcome.hpp" // Ops::Prompts
 
 #include <cstddef>
 #include <utility>
@@ -37,6 +38,8 @@ wxString forca_hard_wrap(const wxString& s, size_t max_chars);  // explicit line
 bool     forca_calib_test_generated();      // a calibration test was generated in this app session
 void     forca_mark_calib_test_generated(); // (after it, calib_* skip new_project's confirm dialogs)
 void     forca_discard_transient_preset_changes(); // revert a prior test's throwaway preset edits
+// The calib_* / new_project prompts for a test launched with skip_confirm (Skip: no save / keep-presets questions).
+inline Ops::Prompts forca_prompts(bool skip_confirm) { return skip_confirm ? Ops::Prompts::Skip : Ops::Prompts::Ask; }
 
 // Forca Slicer Calibration Wizard -- native, slicer-integrated guided filament calibration.
 //

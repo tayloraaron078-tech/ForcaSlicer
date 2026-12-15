@@ -883,10 +883,10 @@ void ForcaPrinterCalibration::launch(Step step, bool send_after)
 
     m_launched = p; // long-lived copy
     switch (step) {
-    case Step::ShaperFreq: m_plater->calib_input_shaping_freq(m_launched, skip_confirm); break;
-    case Step::ShaperDamp: m_plater->calib_input_shaping_damp(m_launched, skip_confirm); break;
-    case Step::Cornering:  m_plater->Calib_Cornering(m_launched, skip_confirm); break;
-    default:               m_plater->calib_VFA(m_launched, skip_confirm); break;
+    case Step::ShaperFreq: m_plater->calib_input_shaping_freq(m_launched, forca_prompts(skip_confirm)); break;
+    case Step::ShaperDamp: m_plater->calib_input_shaping_damp(m_launched, forca_prompts(skip_confirm)); break;
+    case Step::Cornering:  m_plater->Calib_Cornering(m_launched, forca_prompts(skip_confirm)); break;
+    default:               m_plater->calib_VFA(m_launched, forca_prompts(skip_confirm)); break;
     }
 
     // Pending record: the test's range and the tower height (for the height -> value helper). A previous result

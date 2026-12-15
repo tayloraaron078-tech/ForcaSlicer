@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 11:06-0600\n"
+"POT-Creation-Date: 2026-11-17 13:42+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -15999,13 +15999,13 @@ msgstr "Modifier %1% \"%2%\" của \"%3%\" (tổng cộng %4%) bao phủ toàn b
 
 # AI Translated
 #, boost-format
-msgid "modifier \"%1%\" of \"%2%\" had no effect on the seam (it might not reach the centerline of the printed perimeter)"
-msgstr "modifier \"%1%\" của \"%2%\" không có tác dụng lên đường nối (có thể nó không chạm tới đường tâm của chu vi được in)"
+msgid "modifier \"%1%\" of \"%2%\" had no effect on the seam"
+msgstr "modifier \"%1%\" của \"%2%\" không có tác dụng lên đường nối"
 
 # AI Translated
 #, boost-format
-msgid "modifier \"%1%\" of \"%2%\" (%3% in total) had no effect on the seam (it might not reach the centerline of the printed perimeter)"
-msgstr "modifier \"%1%\" của \"%2%\" (tổng cộng %3%) không có tác dụng lên đường nối (có thể nó không chạm tới đường tâm của chu vi được in)"
+msgid "modifier \"%1%\" of \"%2%\" (%3% in total) had no effect on the seam"
+msgstr "modifier \"%1%\" của \"%2%\" (tổng cộng %3%) không có tác dụng lên đường nối"
 
 # AI Translated
 msgid "Seam placement may differ from expected."
@@ -16268,8 +16268,8 @@ msgid "Invalid recommended nozzle temperature range. The lower bound must be low
 msgstr "Dải nhiệt độ đầu phun khuyến nghị không hợp lệ. Cận dưới phải nhỏ hơn cận trên."
 
 # AI Translated
-msgid "If you still want to print, you can enable the option in Preferences / Control / Slicing / Remove mixed temperature restriction."
-msgstr "Nếu bạn vẫn muốn in, bạn có thể bật tùy chọn trong Tùy chọn / Điều khiển / Slice / Bỏ hạn chế trộn lẫn nhiệt độ."
+msgid "If you still want to print, you can enable the option in Preferences / Behaviour / Prepare / Remove mixed temperature restriction."
+msgstr "Nếu bạn vẫn muốn in, bạn có thể bật tùy chọn trong Tùy chọn / Hành vi / Chuẩn bị / Bỏ hạn chế trộn lẫn nhiệt độ."
 
 msgid "No extrusions under current settings."
 msgstr "Không có đùn dưới cài đặt hiện tại."
@@ -20122,8 +20122,9 @@ msgstr "Bật bù lưu lượng cho vùng infill nhỏ."
 msgid "Flow Compensation Model"
 msgstr "Model bù lưu lượng"
 
-msgid "Flow Compensation Model, used to adjust the flow for small infill areas. The model is expressed as a comma separated pair of values for extrusion length and flow correction factor. Each pair is on a separate line, followed by a semicolon, in the following format: \"1.234, 5.678;\""
-msgstr "Model bù lưu lượng, được sử dụng để điều chỉnh lưu lượng cho vùng infill nhỏ. Model được biểu thị dưới dạng cặp giá trị ngăn cách bằng dấu phẩy cho độ dài đùn và hệ số hiệu chỉnh lưu lượng. Mỗi cặp trên một dòng riêng biệt, theo sau bởi dấu chấm phẩy, theo định dạng sau: \"1.234, 5.678;\""
+# AI Translated
+msgid "Flow Compensation Model, used to adjust the flow for small infill areas. The model is a curve through points, each a pair of an extrusion length in mm and a flow correction factor. An extrusion gets the factor the curve gives for its length. The points are edited on a graph or in a table in the editor that the button opens."
+msgstr "Model bù lưu lượng, được sử dụng để điều chỉnh lưu lượng cho vùng infill nhỏ. Model là một đường cong đi qua các điểm, mỗi điểm là một cặp gồm chiều dài đùn tính bằng mm và hệ số hiệu chỉnh lưu lượng. Mỗi đường đùn nhận hệ số mà đường cong cho ra ứng với chiều dài của nó. Các điểm được chỉnh sửa trên đồ thị hoặc trong bảng trong trình chỉnh sửa mà nút này mở ra."
 
 msgid "Maximum speed X"
 msgstr "Tốc độ tối đa X"
@@ -39689,6 +39690,226 @@ msgstr "Thời gian ước tính:"
 msgid "Remaining time:"
 msgstr "Thời gian còn lại:"
 
+# AI Translated
+msgid "Visible range"
+msgstr "Khoảng đồ thị"
+
+# AI Translated
+msgid "Minimum"
+msgstr "Tối thiểu"
+
+# AI Translated
+msgid "Maximum"
+msgstr "Tối đa"
+
+# AI Translated
+msgid "Show range"
+msgstr "Hiện biên"
+
+# AI Translated
+msgid "Show table"
+msgstr "Hiện bảng"
+
+msgid ""
+"Touchpad: two-finger scroll moves the graph in both directions.\n"
+"Pinch zooms both axes around the pointer."
+msgstr ""
+"Bàn di chuột: hai ngón tay cuộn đồ thị hai hướng.\n"
+"Chụm hoặc mở ngón tay thu phóng cả hai trục quanh con trỏ."
+
+# AI Translated
+#. TRN The four %s are names of modifier keys, in this order: Shift (move vertically), Ctrl (zoom horizontally),
+#. then Ctrl and Shift (zoom vertically). Ctrl is the Command key on macOS. Keep the placeholders in this order.
+#, c-format, boost-format
+msgid ""
+"Drag a point to move it, or edit its values in the table.\n"
+"\n"
+"Mouse wheel: move horizontally.\n"
+"%s + mouse wheel: move vertically.\n"
+"%s + mouse wheel: zoom horizontally.\n"
+"%s + %s + mouse wheel: zoom vertically.\n"
+"\n"
+"Show range: enter exact bounds and press Enter or Apply.\n"
+"Show table: show or hide the point values.\n"
+"Reset View: show the full curve.\n"
+"Reset to defaults: restore the model's default points."
+msgstr ""
+"Kéo điểm để di chuyển hoặc sửa giá trị trong bảng.\n"
+"\n"
+"Con lăn chuột: di chuyển ngang.\n"
+"%s + con lăn: di chuyển dọc.\n"
+"%s + con lăn: thu phóng ngang.\n"
+"%s + %s + con lăn: thu phóng dọc.\n"
+"\n"
+"Hiện biên: nhập biên chính xác, nhấn Enter hoặc “Áp dụng”.\n"
+"Hiện bảng: hiện hoặc ẩn giá trị điểm.\n"
+"Toàn đồ thị: hiện toàn bộ đường cong.\n"
+"Điểm mặc định: khôi phục các điểm mặc định của mô hình."
+
+# AI Translated
+msgid "Middle mouse button: drag to pan both axes."
+msgstr "Nút chuột giữa: kéo để di chuyển hai trục."
+
+# AI Translated
+msgid "Graph controls"
+msgstr "Điều khiển"
+
+# AI Translated
+msgid "Reset View"
+msgstr "Toàn đồ thị"
+
+# AI Translated
+msgid "Show the full curve."
+msgstr "Hiện cả đường cong."
+
+# AI Translated
+msgid "Export CSV"
+msgstr "Xuất CSV"
+
+# AI Translated
+msgid "Export the current points to CSV. This does not save changes to the preset."
+msgstr "Xuất các điểm ra CSV. Không lưu thay đổi vào cài đặt sẵn."
+
+msgid "Import CSV"
+msgstr "Nhập CSV"
+
+# AI Translated
+#, c-format, boost-format
+msgid "Maximum number of points: %d."
+msgstr "Số điểm tối đa: %d."
+
+# AI Translated
+msgid "Import points from two CSV columns in table order. Comma or semicolon separators are supported."
+msgstr "Nhập điểm từ hai cột CSV theo thứ tự bảng. Dấu phân cách: phẩy hoặc chấm phẩy."
+
+# AI Translated
+msgid "Add point"
+msgstr "Thêm điểm"
+
+# AI Translated
+msgid "Remove point"
+msgstr "Xóa điểm"
+
+# AI Translated
+msgid "Reset to defaults"
+msgstr "Điểm mặc định"
+
+# AI Translated
+msgid "CSV files (*.csv)|*.csv"
+msgstr "Tệp CSV (*.csv)|*.csv"
+
+# AI Translated
+msgid "Could not read the CSV file."
+msgstr "Không đọc được tệp CSV."
+
+# AI Translated
+#. TRN %d is a one-based line number of the CSV text, %s is the error found in that line.
+#, c-format, boost-format
+msgid "CSV line %d: %s"
+msgstr "Dòng CSV %d: %s"
+
+# AI Translated
+msgid "Could not write the CSV file."
+msgstr "Không ghi được tệp CSV."
+
+# AI Translated
+#. TRN %d is a one-based table row number, %s is the validation message for that row.
+#, c-format, boost-format
+msgid "Table row %d: %s"
+msgstr "Hàng bảng %d: %s"
+
+# AI Translated
+#. TRN A line of the tooltip of a graph point. %1% is the name of an axis, e.g. "Extrusion length (mm)", %2% is the point's value on that axis.
+#, boost-format
+msgid "%1%: %2%"
+msgstr "%1%: %2%"
+
+# AI Translated
+msgid "Changes only the visible range of the graph, not the model values. Press Enter or Apply to update."
+msgstr "Chỉ đổi khoảng đồ thị, không đổi giá trị mô hình. Nhấn Enter hoặc “Áp dụng” để cập nhật."
+
+# AI Translated
+#, c-format, boost-format
+msgid "Allowed range: %s to %s."
+msgstr "Khoảng hợp lệ: %s – %s."
+
+# AI Translated
+msgid ""
+"Drag points on the graph or edit their extrusion length and flow correction factor in the table.\n"
+"Lengths and factors must strictly increase. The first length must be 0 and the last factor must be 1."
+msgstr ""
+"Kéo điểm trên đồ thị hoặc sửa chiều dài đùn và hệ số hiệu chỉnh lưu lượng trong bảng.\n"
+"Chiều dài và hệ số phải tăng nghiêm ngặt. Chiều dài đầu là 0, hệ số cuối là 1."
+
+# AI Translated
+msgid "Extrusion length (mm)"
+msgstr "Chiều dài đùn (mm)"
+
+# AI Translated
+msgid "Flow correction factor"
+msgstr "Hệ số sửa lưu lượng"
+
+# AI Translated
+msgid "CSV must contain exactly two columns per line."
+msgstr "Mỗi dòng CSV phải có đúng hai cột."
+
+# AI Translated
+msgid "The curve contains too many points."
+msgstr "Đường cong có quá nhiều điểm."
+
+# AI Translated
+msgid "The CSV file contains no points."
+msgstr "Tệp CSV không có điểm."
+
+# AI Translated
+msgid "Enter finite bounds with minimum less than maximum."
+msgstr "Nhập biên hữu hạn: tối thiểu nhỏ hơn tối đa."
+
+# AI Translated
+msgid "Visible range bounds are outside the allowed limits."
+msgstr "Khoảng hiển thị vượt giới hạn cho phép."
+
+# AI Translated
+msgid "The visible range is too small."
+msgstr "Khoảng hiển thị quá nhỏ."
+
+# AI Translated
+msgid "Enter a finite number in each cell."
+msgstr "Nhập số hữu hạn vào từng ô."
+
+# AI Translated
+msgid "The model must contain at least two points."
+msgstr "Mô hình cần ít nhất hai điểm."
+
+# AI Translated
+msgid "The first extrusion length must be 0."
+msgstr "Chiều dài đùn đầu tiên phải là 0."
+
+# AI Translated
+msgid "Extrusion lengths must strictly increase."
+msgstr "Chiều dài đùn phải tăng nghiêm ngặt."
+
+# AI Translated
+msgid "Flow correction factors must strictly increase."
+msgstr "Hệ số sửa lưu lượng phải tăng nghiêm ngặt."
+
+# AI Translated
+msgid "The last flow correction factor must be 1."
+msgstr "Hệ số hiệu chỉnh lưu lượng cuối phải là 1."
+
+# AI Translated
+msgid "The extrusion length limit depends on the current printer's bed size and model points."
+msgstr "Giới hạn chiều dài đùn tùy vào kích thước bàn của máy in hiện tại và các điểm mô hình."
+
+# AI Translated
+msgid "The model is empty. No flow compensation will be applied."
+msgstr "Mô hình trống. Không áp dụng bù lưu lượng."
+
+#. TRN %s is the reason the small area flow compensation model is invalid.
+#, c-format, boost-format
+msgid "Flow Compensation Model: %s"
+msgstr "Model bù lưu lượng: %s"
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -40629,6 +40850,439 @@ msgstr "Để kết nối Codex (trong ứng dụng ChatGPT trên máy tính, ho
 # AI Translated
 msgid "For another app that can use MCP servers, such as LM Studio or a chat app running a local model, Grok or another AI: add a Streamable HTTP server with the address and Authorization header below. Apps that read an mcp.json file, such as LM Studio, take it as it is."
 msgstr "Với ứng dụng khác dùng được máy chủ MCP, chẳng hạn LM Studio hoặc ứng dụng trò chuyện chạy mô hình cục bộ, Grok hay AI khác: hãy thêm một máy chủ Streamable HTTP với địa chỉ và tiêu đề Authorization bên dưới. Các ứng dụng đọc tệp mcp.json, như LM Studio, dùng được nguyên như vậy."
+
+# AI Translated
+msgid "Nonplanar ironing was not used. It needs the printhead outline in the printer settings and a single object on the plate, without supports, a prime tower, a draft shield or a skirt taller than one layer."
+msgstr "Không dùng ủi phi phẳng. Cần đường viền đầu in trong cài đặt máy in và một vật thể duy nhất trên bàn in, không có support, prime tower, tấm chắn gió hoặc viền cao hơn một lớp."
+
+# AI Translated
+msgid "Part of the model is steeper than the printhead can follow, which is about %1%°. Nonplanar ironing was not used there."
+msgstr "Một phần mô hình dốc hơn mức đầu in có thể đi theo, khoảng %1%°. Ở đó không dùng ủi phi phẳng."
+
+# AI Translated
+msgid "Nonplanar top surface was not used. It needs the printhead outline in the printer settings and a single object on the plate, without supports, a prime tower, a draft shield or a skirt taller than one layer."
+msgstr "Không dùng bề mặt trên phi phẳng. Cần đường viền đầu in trong cài đặt máy in và một vật thể duy nhất trên bàn in, không có support, prime tower, tấm chắn gió hoặc viền cao hơn một lớp."
+
+# AI Translated
+msgid "Part of the model is steeper than the printhead can follow, which is about %1%°. Nonplanar top surface was not used there."
+msgstr "Một phần mô hình dốc hơn mức đầu in có thể đi theo, khoảng %1%°. Ở đó không dùng bề mặt trên phi phẳng."
+
+# AI Translated
+msgid "Nozzle tip diameter"
+msgstr "Đường kính đầu mũi phun"
+
+# AI Translated
+msgid "Diameter of the flat at the very tip of the nozzle. Used to keep the printhead clear of the print in nonplanar printing."
+msgstr "Đường kính phần phẳng ở ngay đầu mũi phun. Dùng để giữ đầu in không chạm vật in khi in phi phẳng."
+
+# AI Translated
+msgid "Nozzle cone diameter"
+msgstr "Đường kính chóp mũi phun"
+
+# AI Translated
+msgid "Diameter of the nozzle where its cone ends: the top of the cone, or the lower edge of the silicone sock. 0 means the printhead's outline is not known, and nonplanar printing is not available."
+msgstr "Đường kính mũi phun tại nơi chóp kết thúc: đỉnh chóp hoặc mép dưới của vỏ silicon. 0 nghĩa là chưa biết đường viền đầu in và không thể in phi phẳng."
+
+# AI Translated
+msgid "Nozzle cone height"
+msgstr "Chiều cao chóp mũi phun"
+
+# AI Translated
+msgid "Height above the nozzle tip at which the nozzle cone diameter is measured."
+msgstr "Chiều cao phía trên đầu mũi phun nơi đo đường kính chóp mũi phun."
+
+# AI Translated
+msgid "Distance to printhead body"
+msgstr "Khoảng cách đến thân đầu in"
+
+# AI Translated
+msgid "Distance from the centre of the nozzle to the nearest part of the printhead that hangs low beside it: a fan duct, the shroud or the heater block. 0 means nothing hangs lower than the top of the nozzle cone."
+msgstr "Khoảng cách từ tâm mũi phun đến phần gần nhất của đầu in treo thấp bên cạnh: ống dẫn quạt, vỏ che hoặc khối gia nhiệt. 0 nghĩa là không có gì treo thấp hơn đỉnh chóp mũi phun."
+
+# AI Translated
+msgid "Printhead body height"
+msgstr "Chiều cao thân đầu in"
+
+# AI Translated
+msgid "Height above the nozzle tip of the lowest part of the printhead beside the nozzle."
+msgstr "Chiều cao phía trên đầu mũi phun của phần thấp nhất của đầu in bên cạnh mũi phun."
+
+# AI Translated
+msgid "Printhead clearance margin"
+msgstr "Biên khoảng hở đầu in"
+
+# AI Translated
+msgid "Distance kept between the printhead and the print in nonplanar printing, on top of the outline above. It covers what the outline does not: measuring error and the corners of the layers."
+msgstr "Khoảng cách giữ giữa đầu in và vật in khi in phi phẳng, cộng thêm vào đường viền ở trên. Nó bù cho những gì đường viền không tính: sai số đo và các góc của lớp."
+
+# AI Translated
+msgid "Nonplanar ironing"
+msgstr "Ủi phi phẳng"
+
+# AI Translated
+msgid "Iron a gentle slope in one pass that follows the model's surface across its layers, instead of ironing the step of each layer flat. The nozzle moves down beside material that is already printed, so this needs the printhead outline in the printer settings, and it is only used where that outline shows the printhead stays clear. Needs a single object on the plate, without supports or a prime tower."
+msgstr "Ủi một sườn dốc thoải trong một lượt đi theo bề mặt mô hình qua các lớp, thay vì ủi phẳng bậc của từng lớp. Mũi phun hạ xuống cạnh vật liệu đã in, nên cần đường viền đầu in trong cài đặt máy in, và chỉ dùng ở nơi đường viền cho thấy đầu in không bị vướng. Cần một vật thể duy nhất trên bàn in, không có support hoặc prime tower."
+
+# AI Translated
+msgid "Nonplanar top surface"
+msgstr "Bề mặt trên phi phẳng"
+
+# AI Translated
+msgid "Print the top surface of a gentle slope as one skin that follows the model's surface, instead of the steps of its layers. The layers under it end one layer lower, and the skin is printed over them when the slope's last layer is done. The nozzle moves down beside material that is already printed, so this needs the printhead outline in the printer settings, and it is only used where that outline shows the printhead stays clear. Needs a single object on the plate, without supports or a prime tower. Experimental."
+msgstr "In bề mặt trên của một sườn dốc thoải thành một lớp vỏ duy nhất đi theo bề mặt mô hình, thay vì các bậc của các lớp. Các lớp bên dưới kết thúc thấp hơn một lớp, và lớp vỏ được in phủ lên khi lớp cuối cùng của sườn dốc xong. Mũi phun hạ xuống cạnh vật liệu đã in, nên cần đường viền đầu in trong cài đặt máy in, và chỉ dùng ở nơi đường viền cho thấy đầu in không bị vướng. Cần một vật thể duy nhất trên bàn in, không có support hoặc prime tower. Thử nghiệm."
+
+# AI Translated
+msgid "Other app (MCP, local program)"
+msgstr "Ứng dụng khác (MCP, chương trình cục bộ)"
+
+# AI Translated
+msgid "Models the AI may pick at random:"
+msgstr "Mô hình AI có thể chọn ngẫu nhiên:"
+
+# AI Translated
+msgid "Forca's built-in test models"
+msgstr "Mô hình thử tích hợp của Forca"
+
+# AI Translated
+msgid "Choose folder..."
+msgstr "Chọn thư mục..."
+
+# AI Translated
+msgid "Use built-in"
+msgstr "Dùng mô hình tích hợp"
+
+# AI Translated
+msgid "Choose a folder of models the AI may pick from"
+msgstr "Chọn thư mục mô hình để AI chọn"
+
+# AI Translated
+msgid "Install NumPy"
+msgstr "Cài NumPy"
+
+# AI Translated
+msgid "Downloads NumPy from the internet (pypi.org) into Forca's Python, for the scripts the AI runs at the Advanced level and for plugins."
+msgstr "Tải NumPy từ internet (pypi.org) vào Python của Forca, cho các script AI chạy ở mức Nâng cao và cho plugin."
+
+# AI Translated
+msgid "Forca will download NumPy from the internet (pypi.org) and add it to Forca's Python, where the AI's scripts and your plugins can use it. Continue?"
+msgstr "Forca sẽ tải NumPy từ internet (pypi.org) và thêm vào Python của Forca, nơi các script của AI và plugin của bạn có thể dùng. Tiếp tục?"
+
+# AI Translated
+msgid "NumPy could not be installed:\n%1%"
+msgstr "Không thể cài NumPy:\n%1%"
+
+# AI Translated
+msgid "NumPy for the AI's Python scripts: installing..."
+msgstr "NumPy cho script Python của AI: đang cài..."
+
+# AI Translated
+msgid "NumPy for the AI's Python scripts: installed"
+msgstr "NumPy cho script Python của AI: đã cài"
+
+# AI Translated
+msgid "NumPy for the AI's Python scripts: not installed"
+msgstr "NumPy cho script Python của AI: chưa cài"
+
+# AI Translated
+msgid "For an app that only starts local MCP servers (a \"command\", not an address): Forca's forca-mcp program passes its messages to Forca AI, with no Node.js needed. Add the \"forca\" entry below to the app's \"mcpServers\" settings. It finds the key by itself, so a new key needs no change here."
+msgstr "Cho ứng dụng chỉ khởi chạy máy chủ MCP cục bộ (một \"command\", không phải địa chỉ): chương trình forca-mcp của Forca chuyển tin nhắn của nó tới Forca AI, không cần Node.js. Thêm mục \"forca\" bên dưới vào cài đặt \"mcpServers\" của ứng dụng. Nó tự tìm khóa, nên khóa mới không cần thay đổi gì ở đây."
+
+# AI Translated
+msgid "Print Risks found %1% place on this plate that may fail. View > Print Risks shows where and what to try."
+msgid_plural "Print Risks found %1% places on this plate that may fail. View > Print Risks shows where and what to try."
+msgstr[0] "Rủi ro khi in đã tìm thấy %1% chỗ trên bàn in này có thể bị lỗi. Xem > Rủi ro khi in cho biết vị trí và nên thử gì."
+
+# AI Translated
+msgid "Plate report: no warnings."
+msgstr "Báo cáo bàn in: không có cảnh báo."
+
+# AI Translated
+msgid "Plate report: %1% warning."
+msgid_plural "Plate report: %1% warnings."
+msgstr[0] "Báo cáo bàn in: %1% cảnh báo."
+
+# AI Translated
+msgid "Open the plate report"
+msgstr "Mở báo cáo bàn in"
+
+# AI Translated
+msgid "Part of the plate is outside the printable area. Move the objects onto the bed."
+msgstr "Một phần bàn in nằm ngoài vùng in được. Di chuyển các vật thể lên bàn in."
+
+# AI Translated
+msgid "The objects are %1% mm tall, taller than the printable height (%2% mm)."
+msgstr "Các vật thể cao %1% mm, cao hơn chiều cao in được (%2% mm)."
+
+# AI Translated
+msgid "The objects are %1% mm tall, close to the printable height (%2% mm)."
+msgstr "Các vật thể cao %1% mm, gần chiều cao in được (%2% mm)."
+
+# AI Translated
+msgid "An object is %1% mm from the edge of the bed, where the first layer sticks least on many printers."
+msgstr "Một vật thể cách mép bàn in %1% mm, nơi lớp đầu bám kém nhất trên nhiều máy in."
+
+# AI Translated
+msgid "Layer height %1% mm is above %2% mm, the most a %3% mm nozzle prints well: layers may not stick to each other."
+msgstr "Chiều cao lớp %1% mm vượt quá %2% mm, mức tối đa đầu phun %3% mm in tốt: các lớp có thể không dính vào nhau."
+
+# AI Translated
+msgid "First layer height %1% mm is above %2% mm, the most a %3% mm nozzle prints well: it may not stick to the bed."
+msgstr "Chiều cao lớp đầu %1% mm vượt quá %2% mm, mức tối đa đầu phun %3% mm in tốt: lớp đầu có thể không bám bàn in."
+
+# AI Translated
+msgid "%1%: nozzle temperature %2% °C is outside the filament's recommended %3% to %4% °C."
+msgstr "%1%: nhiệt độ đầu phun %2% °C nằm ngoài khoảng khuyến nghị của filament là %3% đến %4% °C."
+
+# AI Translated
+msgid "The filaments' nozzle temperatures are %1% °C apart. Check that they can print together."
+msgstr "Nhiệt độ đầu phun của các filament chênh nhau %1% °C. Hãy kiểm tra xem chúng có in cùng nhau được không."
+
+# AI Translated
+msgid "The filaments' bed temperatures on this plate are %1% °C apart; the bed can only be at one of them."
+msgstr "Nhiệt độ bàn in của các filament trên bàn này chênh nhau %1% °C; bàn in chỉ có thể ở một trong số đó."
+
+# AI Translated
+msgid "%1% risk found"
+msgid_plural "%1% risks found"
+msgstr[0] "Tìm thấy %1% rủi ro"
+
+# AI Translated
+msgid "Thin and tall"
+msgstr "Mảnh và cao"
+
+# AI Translated
+msgid "Small footprint"
+msgstr "Đế nhỏ"
+
+# AI Translated
+msgid "Short layers"
+msgstr "Lớp ngắn"
+
+# AI Translated
+msgid "%1% not taken care of."
+msgid_plural "%1% not taken care of."
+msgstr[0] "%1% chưa được xử lý."
+
+# AI Translated
+msgid "Plate report"
+msgstr "Báo cáo bàn in"
+
+# AI Translated
+msgid "Copy as text"
+msgstr "Sao chép dạng văn bản"
+
+# AI Translated
+msgid "The plate report is for FFF prints only."
+msgstr "Báo cáo bàn in chỉ dành cho bản in FFF."
+
+# AI Translated
+msgid "Plate %1%"
+msgstr "Bàn in %1%"
+
+# AI Translated
+msgid "This plate is empty."
+msgstr "Bàn in này trống."
+
+# AI Translated
+msgid "Checks"
+msgstr "Kiểm tra"
+
+# AI Translated
+msgid "Nothing to point out."
+msgstr "Không có gì cần lưu ý."
+
+# AI Translated
+msgid "Nothing to point out. Slice the plate to add the slicer's own checks."
+msgstr "Không có gì cần lưu ý. Hãy slice bàn in để thêm các kiểm tra của chính phần mềm slice."
+
+# AI Translated
+msgid "Slice the plate to check it for risks."
+msgstr "Hãy slice bàn in để kiểm tra rủi ro."
+
+# AI Translated
+msgid "The Print Risks button shows where and what to try."
+msgstr "Nút Rủi ro khi in cho biết vị trí và nên thử gì."
+
+# AI Translated
+msgid "Slice the plate to see its print time and weight."
+msgstr "Hãy slice bàn in để xem thời gian in và khối lượng."
+
+# AI Translated
+msgid "Print time:"
+msgstr "Thời gian in:"
+
+# AI Translated
+msgid "Filament:"
+msgstr "Filament:"
+
+# AI Translated
+msgid "%1% g, %2% m"
+msgstr "%1% g, %2% m"
+
+# AI Translated
+msgid "Cost:"
+msgstr "Chi phí:"
+
+# AI Translated
+msgid "Layers:"
+msgstr "Lớp:"
+
+# AI Translated
+msgid "Filament changes:"
+msgstr "Thay filament:"
+
+# AI Translated
+msgid "%1% x %2% x %3% mm"
+msgstr "%1% x %2% x %3% mm"
+
+# AI Translated
+msgid "Position:"
+msgstr "Vị trí:"
+
+# AI Translated
+msgid "centre at X %1%, Y %2% (bed centre X %3%, Y %4%)"
+msgstr "tâm tại X %1%, Y %2% (tâm bàn in X %3%, Y %4%)"
+
+# AI Translated
+msgid "Bed:"
+msgstr "Bàn in:"
+
+# AI Translated
+msgid "%1% x %2% mm"
+msgstr "%1% x %2% mm"
+
+# AI Translated
+msgid "Objects:"
+msgstr "Vật thể:"
+
+# AI Translated
+msgid "The project has %1% plate; this report covers one."
+msgid_plural "The project has %1% plates; this report covers one."
+msgstr[0] "Dự án có %1% bàn in; báo cáo này chỉ gồm một bàn."
+
+# AI Translated
+msgid "Process:"
+msgstr "Process:"
+
+# AI Translated
+msgid "Filament %1%: %2%"
+msgstr "Filament %1%: %2%"
+
+# AI Translated
+msgid "Changed and not saved"
+msgstr "Đã thay đổi và chưa lưu"
+
+# AI Translated
+msgid "None. The presets are as saved."
+msgstr "Không có. Các cài đặt sẵn vẫn như đã lưu."
+
+# AI Translated
+msgid "%1% mm wide"
+msgstr "rộng %1% mm"
+
+# AI Translated
+msgid "%1% mm² on the plate"
+msgstr "%1% mm² trên bàn in"
+
+# AI Translated
+msgid "%1% s per layer"
+msgstr "%1% giây mỗi lớp"
+
+# AI Translated
+msgid "Brim or raft"
+msgstr "Brim hoặc bè"
+
+# AI Translated
+msgid "This part is about %1% mm wide and stands %2% mm tall. The nozzle can make it wobble or knock it off. Print it slower, print several copies together, add a brim, or add a support wall beside it."
+msgstr "Phần này rộng khoảng %1% mm và cao %2% mm. Mũi phun có thể làm nó rung hoặc đổ. Hãy in chậm hơn, in nhiều bản cùng lúc, thêm brim hoặc thêm một tường hỗ trợ bên cạnh."
+
+# AI Translated
+msgid "Only %1% mm² of this %2% mm tall object touches the plate. It may come loose or tip over."
+msgstr "Chỉ %1% mm² của vật thể cao %2% mm này chạm bàn in. Nó có thể bong ra hoặc đổ."
+
+# AI Translated
+msgid "A brim or raft holds it down."
+msgstr "Brim hoặc bè giữ nó lại."
+
+# AI Translated
+msgid "Add a brim (Others > Brim type), or turn the model so a larger side faces the bed."
+msgstr "Thêm brim (Khác > Loại brim), hoặc xoay mô hình để mặt lớn hơn hướng xuống bàn in."
+
+# AI Translated
+msgid "These layers print in as little as %1% s, less than the filament's layer time (%2% s), so they may not cool and can sag or curl. Print a second copy beside it, or lower the minimum speed for cooling."
+msgstr "Các lớp này in nhanh nhất chỉ %1% giây, ít hơn thời gian lớp của filament (%2% giây), nên có thể không kịp nguội và bị võng hoặc cong. Hãy in thêm một bản bên cạnh, hoặc giảm tốc độ tối thiểu khi làm mát."
+
+# AI Translated
+msgid "The whole plate at a glance: checks, print time and weight, size and position, key settings and unsaved changes."
+msgstr "Toàn bộ bàn in trong một cái nhìn: kiểm tra, thời gian in và khối lượng, kích thước và vị trí, cài đặt chính và các thay đổi chưa lưu."
+
+# AI Translated
+msgid "Whole plate"
+msgstr "Toàn bàn in"
+
+# AI Translated
+msgid "List where the sliced plate may fail: overhangs, long bridges, parts that start in mid-air, thin tall parts, small footprints and layers too short to cool."
+msgstr "Liệt kê nơi bàn in đã slice có thể lỗi: phần nhô, cầu dài, phần bắt đầu giữa không trung, phần mảnh và cao, đế nhỏ và lớp quá ngắn để nguội."
+
+# AI Translated
+msgid "Plate Report"
+msgstr "Báo cáo bàn in"
+
+# AI Translated
+msgid "The current plate at a glance: checks, print time and weight, size and position, key settings and unsaved changes."
+msgstr "Bàn in hiện tại trong một cái nhìn: kiểm tra, thời gian in và khối lượng, kích thước và vị trí, cài đặt chính và các thay đổi chưa lưu."
+
+# AI Translated
+msgid "Tick this to make the \"Open in OrcaSlicer\" buttons on model websites open the model in Forca."
+msgstr "Đánh dấu để các nút \"Open in OrcaSlicer\" trên trang web mô hình mở mô hình trong Forca."
+
+# AI Translated
+msgid "Printhead outline"
+msgstr "Đường viền đầu in"
+
+# AI Translated
+msgid "Add Pause at Color Change"
+msgstr "Thêm tạm dừng khi đổi màu"
+
+# AI Translated
+msgid "Remove the pause before this color change."
+msgstr "Xóa tạm dừng trước lần đổi màu này."
+
+# AI Translated
+msgid "Pause just before the last color change up to here on this layer. The filament change and its purge run after you resume."
+msgstr "Tạm dừng ngay trước lần đổi màu cuối cùng tính đến đây trên lớp này. Việc đổi filament và xả nhựa diễn ra sau khi bạn tiếp tục."
+
+# AI Translated
+msgid "Move the slider to or past a color change on this layer to pause before it."
+msgstr "Di chuyển thanh trượt tới hoặc qua một lần đổi màu trên lớp này để tạm dừng trước nó."
+
+# AI Translated
+msgid "The pause in the middle of the layer at %1% mm was left out: that layer no longer changes to filament %2% there. Move the bottom slider to a color change on that layer and add the pause again."
+msgstr "Đã bỏ qua lần tạm dừng giữa lớp ở %1% mm: lớp đó không còn đổi sang filament %2% ở đó nữa. Di chuyển thanh trượt dưới tới một lần đổi màu trên lớp đó và thêm tạm dừng lại."
+
+# AI Translated
+msgid "Pause in the middle of this layer, before the change to filament %1%"
+msgstr "Tạm dừng giữa lớp này, trước khi đổi sang filament %1%"
+
+# AI Translated
+msgid "Pause in the middle of this layer, before change %1% to filament %2%"
+msgstr "Tạm dừng giữa lớp này, trước lần đổi thứ %1% sang filament %2%"
+
+# AI Translated
+msgid "Delete Pause Before Change to Filament %1%"
+msgstr "Xóa tạm dừng trước khi đổi sang filament %1%"
+
+# AI Translated
+msgid "Delete Pause Before Change %1% to Filament %2%"
+msgstr "Xóa tạm dừng trước lần đổi thứ %1% sang filament %2%"
+
+# AI Translated
+msgid "Remove this pause in the middle of the layer. The color change stays."
+msgstr "Xóa tạm dừng giữa lớp này. Lần đổi màu vẫn giữ nguyên."
+
+# AI Translated
+msgid "Mid-layer"
+msgstr "Giữa lớp"
 
 # AI Translated
 msgid "Metal stickiness"
@@ -41971,6 +42625,165 @@ msgid "Where the print journal is kept: a Forca Academy folder in the place you 
 msgstr "Nơi lưu nhật ký in: một thư mục Forca Academy ở nơi bạn chọn, gồm các tệp Markdown và JSON đơn giản. AI đọc nó sẽ bắt đầu từ AGENTS.md."
 
 # AI Translated
+msgid "Forca AI"
+msgstr "Forca AI"
+
+# AI Translated
+msgid "The AI is sending this print to %s in %d s (print grant #%d)."
+msgstr "AI sẽ gửi bản in này đến %s sau %d giây (quyền in #%d)."
+
+# AI Translated
+msgid "Within this grant the AI may start prints itself, with no click from you: Forca counts down 10 seconds (you can cancel) and sends the print - through its print dialog for a Bambu printer, by uploading and starting it for a Klipper or Flashforge printer. It only sends to an idle printer whose bed is clear, and only when there is nothing to ask you. A wrong print can still damage your printer or waste filament, and a printer running unattended is a fire risk: give only what you are comfortable with. The grant ends when it is used up, when time runs out, when you revoke it, choose Guarded, or restart Forca."
+msgstr "Trong phạm vi quyền này, AI có thể tự bắt đầu in mà bạn không cần nhấp: Forca đếm ngược 10 giây (bạn có thể hủy) rồi gửi bản in, qua hộp thoại in đối với máy in Bambu, hoặc bằng cách tải lên và bắt đầu in đối với máy in Klipper hay Flashforge. Nó chỉ gửi đến máy in đang rảnh có bàn in trống, và chỉ khi không có gì cần hỏi bạn. Một bản in sai vẫn có thể làm hỏng máy in hoặc lãng phí filament, và máy in chạy khi không có người trông là nguy cơ cháy: chỉ cấp những gì bạn thấy yên tâm. Quyền kết thúc khi dùng hết, khi hết thời gian, khi bạn thu hồi, chọn Guarded hoặc khởi động lại Forca."
+
+# AI Translated
+msgid "Print Risks found %1% place on this plate that may fail, with no support under it. View > Print Risks shows where and what to try."
+msgid_plural "Print Risks found %1% places on this plate that may fail, with no support under them. View > Print Risks shows where and what to try."
+msgstr[0] "Rủi ro khi in tìm thấy %1% chỗ trên bàn in này có thể hỏng, không có support bên dưới. Xem > Rủi ro khi in cho biết vị trí và cách thử khắc phục."
+
+# AI Translated
+msgid "Pause view"
+msgstr "Tạm dừng hình"
+
+# AI Translated
+msgid "Show live view"
+msgstr "Hiện hình trực tiếp"
+
+# AI Translated
+msgid "The live view is paused."
+msgstr "Hình trực tiếp đang tạm dừng."
+
+# AI Translated
+msgid "The camera does not answer. It shows one viewer at a time: close its view in Flashforge's app or another slicer, then select Retry. A camera set up in Flashforge's app streams on port 8080."
+msgstr "Camera không phản hồi. Nó chỉ hiển thị hình cho một người xem mỗi lúc: hãy đóng phần xem camera trong ứng dụng Flashforge hoặc một slicer khác, rồi chọn Thử lại. Camera được thiết lập trong ứng dụng Flashforge phát trên cổng 8080."
+
+# AI Translated
+msgid "Overhang"
+msgstr "Phần nhô"
+
+# AI Translated
+msgid "Long bridge"
+msgstr "Cầu dài"
+
+# AI Translated
+msgid "Floating island"
+msgstr "Đảo lơ lửng"
+
+# AI Translated
+msgid "%1% mm"
+msgstr "%1% mm"
+
+# AI Translated
+msgid "%1% to %2% mm"
+msgstr "%1% đến %2% mm"
+
+# AI Translated
+msgid "reaches %1% mm"
+msgstr "nhô ra %1% mm"
+
+# AI Translated
+msgid "%1% mm span"
+msgstr "nhịp %1% mm"
+
+# AI Translated
+msgid "%1% mm² area"
+msgstr "diện tích %1% mm²"
+
+# AI Translated
+msgid "This overhang reaches %1% mm past the layer below, farther than the support threshold angle (%2%°) allows without support. It may curl up or droop."
+msgstr "Phần nhô này vươn ra %1% mm so với lớp bên dưới, xa hơn mức góc ngưỡng của support (%2%°) cho phép khi không có support. Nó có thể cong lên hoặc võng xuống."
+
+# AI Translated
+msgid "Turn on support, or turn the model so this side faces the bed."
+msgstr "Bật support, hoặc xoay mô hình để mặt này hướng xuống bàn in."
+
+# AI Translated
+msgid "This bridge spans about %1% mm, more than Max bridge length (%2% mm). Long bridges sag."
+msgstr "Cầu này dài khoảng %1% mm, hơn Độ dài cầu tối đa (%2% mm). Cầu dài sẽ bị võng."
+
+# AI Translated
+msgid "Turn on support, or try Thick external bridges and a lower bridge speed."
+msgstr "Bật support, hoặc thử Cầu bên ngoài dày và tốc độ cầu thấp hơn."
+
+# AI Translated
+msgid "This part starts in mid-air at %1% mm, with nothing printed under it."
+msgstr "Phần này bắt đầu lơ lửng ở %1% mm, bên dưới không có gì được in."
+
+# AI Translated
+msgid "Without support it is printed onto air: turn on support, or change the orientation."
+msgstr "Không có support thì nó được in vào không khí: hãy bật support hoặc đổi hướng đặt."
+
+# AI Translated
+msgid "Support is printed under it."
+msgstr "Có support được in bên dưới."
+
+# AI Translated
+msgid "Support is on, but none is printed under it: check On build plate only, support blockers and the threshold angle."
+msgstr "Support đang bật nhưng không có support nào được in bên dưới: hãy kiểm tra Chỉ trên bàn in, các vùng chặn support và góc ngưỡng."
+
+# AI Translated
+msgid "Print Risks"
+msgstr "Rủi ro khi in"
+
+# AI Translated
+msgid "Show numbered markers on the Preview"
+msgstr "Hiện điểm đánh số trong Xem trước"
+
+# AI Translated
+msgid "Forca checks each layer against the one below it: an overhang reaches farther than the support threshold angle allows (30° when it is 0), a bridge is longer than Max bridge length, a floating island has nothing under it. The list follows each new slice of the plate."
+msgstr "Forca so sánh từng lớp với lớp bên dưới: phần nhô vươn xa hơn mức góc ngưỡng support cho phép (30° khi giá trị là 0), cầu dài hơn Độ dài cầu tối đa, đảo lơ lửng không có gì bên dưới. Danh sách cập nhật theo mỗi lần cắt lát mới của bàn in."
+
+# AI Translated
+msgid "Print risks are found for FFF prints only."
+msgstr "Rủi ro khi in chỉ được tìm cho bản in FFF."
+
+# AI Translated
+msgid "The plate is still slicing. The list follows when it is done."
+msgstr "Bàn in vẫn đang được cắt lát. Danh sách sẽ có khi xong."
+
+# AI Translated
+msgid "Slice the plate to see its risks."
+msgstr "Hãy cắt lát bàn in để xem rủi ro."
+
+# AI Translated
+msgid "No risks found on this plate."
+msgstr "Không tìm thấy rủi ro nào trên bàn in này."
+
+# AI Translated
+msgid "%1% risk found on this plate."
+msgid_plural "%1% risks found on this plate."
+msgstr[0] "Tìm thấy %1% rủi ro trên bàn in này."
+
+# AI Translated
+msgid "Risk"
+msgstr "Rủi ro"
+
+# AI Translated
+msgid "Select a risk, here or its marker on the Preview, to see what to try and to show its layer."
+msgstr "Chọn một rủi ro ở đây hoặc điểm đánh dấu của nó trong Xem trước để xem cách thử và hiện lớp của nó."
+
+# AI Translated
+msgid "Your journal: %1% print with this printer and filament was tagged %2%."
+msgid_plural "Your journal: %1% prints with this printer and filament were tagged %2%."
+msgstr[0] "Nhật ký của bạn: %1% bản in với máy in và filament này được gắn thẻ %2%."
+
+# AI Translated
+msgid "Open the %1% playbook"
+msgstr "Mở cẩm nang %1%"
+
+# AI Translated
+msgid "Prints tagged %1% with this printer and filament"
+msgstr "Bản in gắn thẻ %1% với máy in và filament này"
+
+# AI Translated
+msgid "The Snapmaker U1's camera only takes still pictures on its stock firmware, and Forca keeps it taking them while this tab is open. To see them here, add the camera to Fluidd once: in Fluidd, open Settings > Cameras, add a camera, set its service to Adaptive MJPEG and its snapshot URL to %1%, and save it.\n\nForca AI and Forca Academy take pictures from the camera without this setting."
+msgstr "Camera của Snapmaker U1 chỉ chụp ảnh tĩnh khi dùng firmware gốc, và Forca giữ cho nó tiếp tục chụp khi thẻ này đang mở. Để xem ảnh ở đây, hãy thêm camera vào Fluidd một lần: trong Fluidd, mở Settings > Cameras, thêm một camera, đặt dịch vụ là Adaptive MJPEG và URL ảnh chụp là %1%, rồi lưu lại.\n\nForca AI và Forca Academy chụp ảnh từ camera mà không cần thiết lập này."
+
+# AI Translated
+msgid "Show the U1's camera"
+msgstr "Hiện camera của U1"
+
+# AI Translated
 msgid "Scarf joint seam"
 msgstr "Đường nối khớp vát"
 
@@ -43294,599 +44107,6 @@ msgstr "Tốc độ VFA cần tránh (mm/s)"
 msgid "none"
 msgstr "không có"
 
-# AI Translated
-msgid "Forca AI"
-msgstr "Forca AI"
-
-# AI Translated
-msgid "The AI is sending this print to %s in %d s (print grant #%d)."
-msgstr "AI sẽ gửi bản in này đến %s sau %d giây (quyền in #%d)."
-
-# AI Translated
-msgid "Within this grant the AI may start prints itself, with no click from you: Forca counts down 10 seconds (you can cancel) and sends the print - through its print dialog for a Bambu printer, by uploading and starting it for a Klipper or Flashforge printer. It only sends to an idle printer whose bed is clear, and only when there is nothing to ask you. A wrong print can still damage your printer or waste filament, and a printer running unattended is a fire risk: give only what you are comfortable with. The grant ends when it is used up, when time runs out, when you revoke it, choose Guarded, or restart Forca."
-msgstr "Trong phạm vi quyền này, AI có thể tự bắt đầu in mà bạn không cần nhấp: Forca đếm ngược 10 giây (bạn có thể hủy) rồi gửi bản in, qua hộp thoại in đối với máy in Bambu, hoặc bằng cách tải lên và bắt đầu in đối với máy in Klipper hay Flashforge. Nó chỉ gửi đến máy in đang rảnh có bàn in trống, và chỉ khi không có gì cần hỏi bạn. Một bản in sai vẫn có thể làm hỏng máy in hoặc lãng phí filament, và máy in chạy khi không có người trông là nguy cơ cháy: chỉ cấp những gì bạn thấy yên tâm. Quyền kết thúc khi dùng hết, khi hết thời gian, khi bạn thu hồi, chọn Guarded hoặc khởi động lại Forca."
-
-# AI Translated
-msgid "Print Risks found %1% place on this plate that may fail, with no support under it. View > Print Risks shows where and what to try."
-msgid_plural "Print Risks found %1% places on this plate that may fail, with no support under them. View > Print Risks shows where and what to try."
-msgstr[0] "Rủi ro khi in tìm thấy %1% chỗ trên bàn in này có thể hỏng, không có support bên dưới. Xem > Rủi ro khi in cho biết vị trí và cách thử khắc phục."
-
-# AI Translated
-msgid "Pause view"
-msgstr "Tạm dừng hình"
-
-# AI Translated
-msgid "Show live view"
-msgstr "Hiện hình trực tiếp"
-
-# AI Translated
-msgid "The live view is paused."
-msgstr "Hình trực tiếp đang tạm dừng."
-
-# AI Translated
-msgid "The camera does not answer. It shows one viewer at a time: close its view in Flashforge's app or another slicer, then select Retry. A camera set up in Flashforge's app streams on port 8080."
-msgstr "Camera không phản hồi. Nó chỉ hiển thị hình cho một người xem mỗi lúc: hãy đóng phần xem camera trong ứng dụng Flashforge hoặc một slicer khác, rồi chọn Thử lại. Camera được thiết lập trong ứng dụng Flashforge phát trên cổng 8080."
-
-# AI Translated
-msgid "Overhang"
-msgstr "Phần nhô"
-
-# AI Translated
-msgid "Long bridge"
-msgstr "Cầu dài"
-
-# AI Translated
-msgid "Floating island"
-msgstr "Đảo lơ lửng"
-
-# AI Translated
-msgid "%1% mm"
-msgstr "%1% mm"
-
-# AI Translated
-msgid "%1% to %2% mm"
-msgstr "%1% đến %2% mm"
-
-# AI Translated
-msgid "reaches %1% mm"
-msgstr "nhô ra %1% mm"
-
-# AI Translated
-msgid "%1% mm span"
-msgstr "nhịp %1% mm"
-
-# AI Translated
-msgid "%1% mm² area"
-msgstr "diện tích %1% mm²"
-
-# AI Translated
-msgid "This overhang reaches %1% mm past the layer below, farther than the support threshold angle (%2%°) allows without support. It may curl up or droop."
-msgstr "Phần nhô này vươn ra %1% mm so với lớp bên dưới, xa hơn mức góc ngưỡng của support (%2%°) cho phép khi không có support. Nó có thể cong lên hoặc võng xuống."
-
-# AI Translated
-msgid "Turn on support, or turn the model so this side faces the bed."
-msgstr "Bật support, hoặc xoay mô hình để mặt này hướng xuống bàn in."
-
-# AI Translated
-msgid "This bridge spans about %1% mm, more than Max bridge length (%2% mm). Long bridges sag."
-msgstr "Cầu này dài khoảng %1% mm, hơn Độ dài cầu tối đa (%2% mm). Cầu dài sẽ bị võng."
-
-# AI Translated
-msgid "Turn on support, or try Thick external bridges and a lower bridge speed."
-msgstr "Bật support, hoặc thử Cầu bên ngoài dày và tốc độ cầu thấp hơn."
-
-# AI Translated
-msgid "This part starts in mid-air at %1% mm, with nothing printed under it."
-msgstr "Phần này bắt đầu lơ lửng ở %1% mm, bên dưới không có gì được in."
-
-# AI Translated
-msgid "Without support it is printed onto air: turn on support, or change the orientation."
-msgstr "Không có support thì nó được in vào không khí: hãy bật support hoặc đổi hướng đặt."
-
-# AI Translated
-msgid "Support is printed under it."
-msgstr "Có support được in bên dưới."
-
-# AI Translated
-msgid "Support is on, but none is printed under it: check On build plate only, support blockers and the threshold angle."
-msgstr "Support đang bật nhưng không có support nào được in bên dưới: hãy kiểm tra Chỉ trên bàn in, các vùng chặn support và góc ngưỡng."
-
-# AI Translated
-msgid "Print Risks"
-msgstr "Rủi ro khi in"
-
-# AI Translated
-msgid "Show numbered markers on the Preview"
-msgstr "Hiện điểm đánh số trong Xem trước"
-
-# AI Translated
-msgid "Forca checks each layer against the one below it: an overhang reaches farther than the support threshold angle allows (30° when it is 0), a bridge is longer than Max bridge length, a floating island has nothing under it. The list follows each new slice of the plate."
-msgstr "Forca so sánh từng lớp với lớp bên dưới: phần nhô vươn xa hơn mức góc ngưỡng support cho phép (30° khi giá trị là 0), cầu dài hơn Độ dài cầu tối đa, đảo lơ lửng không có gì bên dưới. Danh sách cập nhật theo mỗi lần cắt lát mới của bàn in."
-
-# AI Translated
-msgid "Print risks are found for FFF prints only."
-msgstr "Rủi ro khi in chỉ được tìm cho bản in FFF."
-
-# AI Translated
-msgid "The plate is still slicing. The list follows when it is done."
-msgstr "Bàn in vẫn đang được cắt lát. Danh sách sẽ có khi xong."
-
-# AI Translated
-msgid "Slice the plate to see its risks."
-msgstr "Hãy cắt lát bàn in để xem rủi ro."
-
-# AI Translated
-msgid "No risks found on this plate."
-msgstr "Không tìm thấy rủi ro nào trên bàn in này."
-
-# AI Translated
-msgid "%1% risk found on this plate."
-msgid_plural "%1% risks found on this plate."
-msgstr[0] "Tìm thấy %1% rủi ro trên bàn in này."
-
-# AI Translated
-msgid "Risk"
-msgstr "Rủi ro"
-
-# AI Translated
-msgid "Select a risk, here or its marker on the Preview, to see what to try and to show its layer."
-msgstr "Chọn một rủi ro ở đây hoặc điểm đánh dấu của nó trong Xem trước để xem cách thử và hiện lớp của nó."
-
-# AI Translated
-msgid "Your journal: %1% print with this printer and filament was tagged %2%."
-msgid_plural "Your journal: %1% prints with this printer and filament were tagged %2%."
-msgstr[0] "Nhật ký của bạn: %1% bản in với máy in và filament này được gắn thẻ %2%."
-
-# AI Translated
-msgid "Open the %1% playbook"
-msgstr "Mở cẩm nang %1%"
-
-# AI Translated
-msgid "Prints tagged %1% with this printer and filament"
-msgstr "Bản in gắn thẻ %1% với máy in và filament này"
-
-# AI Translated
-msgid "The Snapmaker U1's camera only takes still pictures on its stock firmware, and Forca keeps it taking them while this tab is open. To see them here, add the camera to Fluidd once: in Fluidd, open Settings > Cameras, add a camera, set its service to Adaptive MJPEG and its snapshot URL to %1%, and save it.\n\nForca AI and Forca Academy take pictures from the camera without this setting."
-msgstr "Camera của Snapmaker U1 chỉ chụp ảnh tĩnh khi dùng firmware gốc, và Forca giữ cho nó tiếp tục chụp khi thẻ này đang mở. Để xem ảnh ở đây, hãy thêm camera vào Fluidd một lần: trong Fluidd, mở Settings > Cameras, thêm một camera, đặt dịch vụ là Adaptive MJPEG và URL ảnh chụp là %1%, rồi lưu lại.\n\nForca AI và Forca Academy chụp ảnh từ camera mà không cần thiết lập này."
-
-# AI Translated
-msgid "Show the U1's camera"
-msgstr "Hiện camera của U1"
-
-# AI Translated
-msgid "Nonplanar ironing was not used. It needs the printhead outline in the printer settings and a single object on the plate, without supports, a prime tower, a draft shield or a skirt taller than one layer."
-msgstr "Không dùng ủi phi phẳng. Cần đường viền đầu in trong cài đặt máy in và một vật thể duy nhất trên bàn in, không có support, prime tower, tấm chắn gió hoặc viền cao hơn một lớp."
-
-# AI Translated
-msgid "Part of the model is steeper than the printhead can follow, which is about %1%°. Nonplanar ironing was not used there."
-msgstr "Một phần mô hình dốc hơn mức đầu in có thể đi theo, khoảng %1%°. Ở đó không dùng ủi phi phẳng."
-
-# AI Translated
-msgid "Nonplanar top surface was not used. It needs the printhead outline in the printer settings and a single object on the plate, without supports, a prime tower, a draft shield or a skirt taller than one layer."
-msgstr "Không dùng bề mặt trên phi phẳng. Cần đường viền đầu in trong cài đặt máy in và một vật thể duy nhất trên bàn in, không có support, prime tower, tấm chắn gió hoặc viền cao hơn một lớp."
-
-# AI Translated
-msgid "Part of the model is steeper than the printhead can follow, which is about %1%°. Nonplanar top surface was not used there."
-msgstr "Một phần mô hình dốc hơn mức đầu in có thể đi theo, khoảng %1%°. Ở đó không dùng bề mặt trên phi phẳng."
-
-# AI Translated
-msgid "Nozzle tip diameter"
-msgstr "Đường kính đầu mũi phun"
-
-# AI Translated
-msgid "Diameter of the flat at the very tip of the nozzle. Used to keep the printhead clear of the print in nonplanar printing."
-msgstr "Đường kính phần phẳng ở ngay đầu mũi phun. Dùng để giữ đầu in không chạm vật in khi in phi phẳng."
-
-# AI Translated
-msgid "Nozzle cone diameter"
-msgstr "Đường kính chóp mũi phun"
-
-# AI Translated
-msgid "Diameter of the nozzle where its cone ends: the top of the cone, or the lower edge of the silicone sock. 0 means the printhead's outline is not known, and nonplanar printing is not available."
-msgstr "Đường kính mũi phun tại nơi chóp kết thúc: đỉnh chóp hoặc mép dưới của vỏ silicon. 0 nghĩa là chưa biết đường viền đầu in và không thể in phi phẳng."
-
-# AI Translated
-msgid "Nozzle cone height"
-msgstr "Chiều cao chóp mũi phun"
-
-# AI Translated
-msgid "Height above the nozzle tip at which the nozzle cone diameter is measured."
-msgstr "Chiều cao phía trên đầu mũi phun nơi đo đường kính chóp mũi phun."
-
-# AI Translated
-msgid "Distance to printhead body"
-msgstr "Khoảng cách đến thân đầu in"
-
-# AI Translated
-msgid "Distance from the centre of the nozzle to the nearest part of the printhead that hangs low beside it: a fan duct, the shroud or the heater block. 0 means nothing hangs lower than the top of the nozzle cone."
-msgstr "Khoảng cách từ tâm mũi phun đến phần gần nhất của đầu in treo thấp bên cạnh: ống dẫn quạt, vỏ che hoặc khối gia nhiệt. 0 nghĩa là không có gì treo thấp hơn đỉnh chóp mũi phun."
-
-# AI Translated
-msgid "Printhead body height"
-msgstr "Chiều cao thân đầu in"
-
-# AI Translated
-msgid "Height above the nozzle tip of the lowest part of the printhead beside the nozzle."
-msgstr "Chiều cao phía trên đầu mũi phun của phần thấp nhất của đầu in bên cạnh mũi phun."
-
-# AI Translated
-msgid "Printhead clearance margin"
-msgstr "Biên khoảng hở đầu in"
-
-# AI Translated
-msgid "Distance kept between the printhead and the print in nonplanar printing, on top of the outline above. It covers what the outline does not: measuring error and the corners of the layers."
-msgstr "Khoảng cách giữ giữa đầu in và vật in khi in phi phẳng, cộng thêm vào đường viền ở trên. Nó bù cho những gì đường viền không tính: sai số đo và các góc của lớp."
-
-# AI Translated
-msgid "Nonplanar ironing"
-msgstr "Ủi phi phẳng"
-
-# AI Translated
-msgid "Iron a gentle slope in one pass that follows the model's surface across its layers, instead of ironing the step of each layer flat. The nozzle moves down beside material that is already printed, so this needs the printhead outline in the printer settings, and it is only used where that outline shows the printhead stays clear. Needs a single object on the plate, without supports or a prime tower."
-msgstr "Ủi một sườn dốc thoải trong một lượt đi theo bề mặt mô hình qua các lớp, thay vì ủi phẳng bậc của từng lớp. Mũi phun hạ xuống cạnh vật liệu đã in, nên cần đường viền đầu in trong cài đặt máy in, và chỉ dùng ở nơi đường viền cho thấy đầu in không bị vướng. Cần một vật thể duy nhất trên bàn in, không có support hoặc prime tower."
-
-# AI Translated
-msgid "Nonplanar top surface"
-msgstr "Bề mặt trên phi phẳng"
-
-# AI Translated
-msgid "Print the top surface of a gentle slope as one skin that follows the model's surface, instead of the steps of its layers. The layers under it end one layer lower, and the skin is printed over them when the slope's last layer is done. The nozzle moves down beside material that is already printed, so this needs the printhead outline in the printer settings, and it is only used where that outline shows the printhead stays clear. Needs a single object on the plate, without supports or a prime tower. Experimental."
-msgstr "In bề mặt trên của một sườn dốc thoải thành một lớp vỏ duy nhất đi theo bề mặt mô hình, thay vì các bậc của các lớp. Các lớp bên dưới kết thúc thấp hơn một lớp, và lớp vỏ được in phủ lên khi lớp cuối cùng của sườn dốc xong. Mũi phun hạ xuống cạnh vật liệu đã in, nên cần đường viền đầu in trong cài đặt máy in, và chỉ dùng ở nơi đường viền cho thấy đầu in không bị vướng. Cần một vật thể duy nhất trên bàn in, không có support hoặc prime tower. Thử nghiệm."
-
-# AI Translated
-msgid "Other app (MCP, local program)"
-msgstr "Ứng dụng khác (MCP, chương trình cục bộ)"
-
-# AI Translated
-msgid "Models the AI may pick at random:"
-msgstr "Mô hình AI có thể chọn ngẫu nhiên:"
-
-# AI Translated
-msgid "Forca's built-in test models"
-msgstr "Mô hình thử tích hợp của Forca"
-
-# AI Translated
-msgid "Choose folder..."
-msgstr "Chọn thư mục..."
-
-# AI Translated
-msgid "Use built-in"
-msgstr "Dùng mô hình tích hợp"
-
-# AI Translated
-msgid "Choose a folder of models the AI may pick from"
-msgstr "Chọn thư mục mô hình để AI chọn"
-
-# AI Translated
-msgid "Install NumPy"
-msgstr "Cài NumPy"
-
-# AI Translated
-msgid "Downloads NumPy from the internet (pypi.org) into Forca's Python, for the scripts the AI runs at the Advanced level and for plugins."
-msgstr "Tải NumPy từ internet (pypi.org) vào Python của Forca, cho các script AI chạy ở mức Nâng cao và cho plugin."
-
-# AI Translated
-msgid "Forca will download NumPy from the internet (pypi.org) and add it to Forca's Python, where the AI's scripts and your plugins can use it. Continue?"
-msgstr "Forca sẽ tải NumPy từ internet (pypi.org) và thêm vào Python của Forca, nơi các script của AI và plugin của bạn có thể dùng. Tiếp tục?"
-
-# AI Translated
-msgid "NumPy could not be installed:\n%1%"
-msgstr "Không thể cài NumPy:\n%1%"
-
-# AI Translated
-msgid "NumPy for the AI's Python scripts: installing..."
-msgstr "NumPy cho script Python của AI: đang cài..."
-
-# AI Translated
-msgid "NumPy for the AI's Python scripts: installed"
-msgstr "NumPy cho script Python của AI: đã cài"
-
-# AI Translated
-msgid "NumPy for the AI's Python scripts: not installed"
-msgstr "NumPy cho script Python của AI: chưa cài"
-
-# AI Translated
-msgid "For an app that only starts local MCP servers (a \"command\", not an address): Forca's forca-mcp program passes its messages to Forca AI, with no Node.js needed. Add the \"forca\" entry below to the app's \"mcpServers\" settings. It finds the key by itself, so a new key needs no change here."
-msgstr "Cho ứng dụng chỉ khởi chạy máy chủ MCP cục bộ (một \"command\", không phải địa chỉ): chương trình forca-mcp của Forca chuyển tin nhắn của nó tới Forca AI, không cần Node.js. Thêm mục \"forca\" bên dưới vào cài đặt \"mcpServers\" của ứng dụng. Nó tự tìm khóa, nên khóa mới không cần thay đổi gì ở đây."
-
-# AI Translated
-msgid "Print Risks found %1% place on this plate that may fail. View > Print Risks shows where and what to try."
-msgid_plural "Print Risks found %1% places on this plate that may fail. View > Print Risks shows where and what to try."
-msgstr[0] "Rủi ro khi in đã tìm thấy %1% chỗ trên bàn in này có thể bị lỗi. Xem > Rủi ro khi in cho biết vị trí và nên thử gì."
-
-# AI Translated
-msgid "Plate report: no warnings."
-msgstr "Báo cáo bàn in: không có cảnh báo."
-
-# AI Translated
-msgid "Plate report: %1% warning."
-msgid_plural "Plate report: %1% warnings."
-msgstr[0] "Báo cáo bàn in: %1% cảnh báo."
-
-# AI Translated
-msgid "Open the plate report"
-msgstr "Mở báo cáo bàn in"
-
-# AI Translated
-msgid "Part of the plate is outside the printable area. Move the objects onto the bed."
-msgstr "Một phần bàn in nằm ngoài vùng in được. Di chuyển các vật thể lên bàn in."
-
-# AI Translated
-msgid "The objects are %1% mm tall, taller than the printable height (%2% mm)."
-msgstr "Các vật thể cao %1% mm, cao hơn chiều cao in được (%2% mm)."
-
-# AI Translated
-msgid "The objects are %1% mm tall, close to the printable height (%2% mm)."
-msgstr "Các vật thể cao %1% mm, gần chiều cao in được (%2% mm)."
-
-# AI Translated
-msgid "An object is %1% mm from the edge of the bed, where the first layer sticks least on many printers."
-msgstr "Một vật thể cách mép bàn in %1% mm, nơi lớp đầu bám kém nhất trên nhiều máy in."
-
-# AI Translated
-msgid "Layer height %1% mm is above %2% mm, the most a %3% mm nozzle prints well: layers may not stick to each other."
-msgstr "Chiều cao lớp %1% mm vượt quá %2% mm, mức tối đa đầu phun %3% mm in tốt: các lớp có thể không dính vào nhau."
-
-# AI Translated
-msgid "First layer height %1% mm is above %2% mm, the most a %3% mm nozzle prints well: it may not stick to the bed."
-msgstr "Chiều cao lớp đầu %1% mm vượt quá %2% mm, mức tối đa đầu phun %3% mm in tốt: lớp đầu có thể không bám bàn in."
-
-# AI Translated
-msgid "%1%: nozzle temperature %2% °C is outside the filament's recommended %3% to %4% °C."
-msgstr "%1%: nhiệt độ đầu phun %2% °C nằm ngoài khoảng khuyến nghị của filament là %3% đến %4% °C."
-
-# AI Translated
-msgid "The filaments' nozzle temperatures are %1% °C apart. Check that they can print together."
-msgstr "Nhiệt độ đầu phun của các filament chênh nhau %1% °C. Hãy kiểm tra xem chúng có in cùng nhau được không."
-
-# AI Translated
-msgid "The filaments' bed temperatures on this plate are %1% °C apart; the bed can only be at one of them."
-msgstr "Nhiệt độ bàn in của các filament trên bàn này chênh nhau %1% °C; bàn in chỉ có thể ở một trong số đó."
-
-# AI Translated
-msgid "%1% risk found"
-msgid_plural "%1% risks found"
-msgstr[0] "Tìm thấy %1% rủi ro"
-
-# AI Translated
-msgid "Thin and tall"
-msgstr "Mảnh và cao"
-
-# AI Translated
-msgid "Small footprint"
-msgstr "Đế nhỏ"
-
-# AI Translated
-msgid "Short layers"
-msgstr "Lớp ngắn"
-
-# AI Translated
-msgid "%1% not taken care of."
-msgid_plural "%1% not taken care of."
-msgstr[0] "%1% chưa được xử lý."
-
-# AI Translated
-msgid "Plate report"
-msgstr "Báo cáo bàn in"
-
-# AI Translated
-msgid "Copy as text"
-msgstr "Sao chép dạng văn bản"
-
-# AI Translated
-msgid "The plate report is for FFF prints only."
-msgstr "Báo cáo bàn in chỉ dành cho bản in FFF."
-
-# AI Translated
-msgid "Plate %1%"
-msgstr "Bàn in %1%"
-
-# AI Translated
-msgid "This plate is empty."
-msgstr "Bàn in này trống."
-
-# AI Translated
-msgid "Checks"
-msgstr "Kiểm tra"
-
-# AI Translated
-msgid "Nothing to point out."
-msgstr "Không có gì cần lưu ý."
-
-# AI Translated
-msgid "Nothing to point out. Slice the plate to add the slicer's own checks."
-msgstr "Không có gì cần lưu ý. Hãy slice bàn in để thêm các kiểm tra của chính phần mềm slice."
-
-# AI Translated
-msgid "Slice the plate to check it for risks."
-msgstr "Hãy slice bàn in để kiểm tra rủi ro."
-
-# AI Translated
-msgid "The Print Risks button shows where and what to try."
-msgstr "Nút Rủi ro khi in cho biết vị trí và nên thử gì."
-
-# AI Translated
-msgid "Slice the plate to see its print time and weight."
-msgstr "Hãy slice bàn in để xem thời gian in và khối lượng."
-
-# AI Translated
-msgid "Print time:"
-msgstr "Thời gian in:"
-
-# AI Translated
-msgid "Filament:"
-msgstr "Filament:"
-
-# AI Translated
-msgid "%1% g, %2% m"
-msgstr "%1% g, %2% m"
-
-# AI Translated
-msgid "Cost:"
-msgstr "Chi phí:"
-
-# AI Translated
-msgid "Layers:"
-msgstr "Lớp:"
-
-# AI Translated
-msgid "Filament changes:"
-msgstr "Thay filament:"
-
-# AI Translated
-msgid "%1% x %2% x %3% mm"
-msgstr "%1% x %2% x %3% mm"
-
-# AI Translated
-msgid "Position:"
-msgstr "Vị trí:"
-
-# AI Translated
-msgid "centre at X %1%, Y %2% (bed centre X %3%, Y %4%)"
-msgstr "tâm tại X %1%, Y %2% (tâm bàn in X %3%, Y %4%)"
-
-# AI Translated
-msgid "Bed:"
-msgstr "Bàn in:"
-
-# AI Translated
-msgid "%1% x %2% mm"
-msgstr "%1% x %2% mm"
-
-# AI Translated
-msgid "Objects:"
-msgstr "Vật thể:"
-
-# AI Translated
-msgid "The project has %1% plate; this report covers one."
-msgid_plural "The project has %1% plates; this report covers one."
-msgstr[0] "Dự án có %1% bàn in; báo cáo này chỉ gồm một bàn."
-
-# AI Translated
-msgid "Process:"
-msgstr "Process:"
-
-# AI Translated
-msgid "Filament %1%: %2%"
-msgstr "Filament %1%: %2%"
-
-# AI Translated
-msgid "Changed and not saved"
-msgstr "Đã thay đổi và chưa lưu"
-
-# AI Translated
-msgid "None. The presets are as saved."
-msgstr "Không có. Các cài đặt sẵn vẫn như đã lưu."
-
-# AI Translated
-msgid "%1% mm wide"
-msgstr "rộng %1% mm"
-
-# AI Translated
-msgid "%1% mm² on the plate"
-msgstr "%1% mm² trên bàn in"
-
-# AI Translated
-msgid "%1% s per layer"
-msgstr "%1% giây mỗi lớp"
-
-# AI Translated
-msgid "Brim or raft"
-msgstr "Brim hoặc bè"
-
-# AI Translated
-msgid "This part is about %1% mm wide and stands %2% mm tall. The nozzle can make it wobble or knock it off. Print it slower, print several copies together, add a brim, or add a support wall beside it."
-msgstr "Phần này rộng khoảng %1% mm và cao %2% mm. Mũi phun có thể làm nó rung hoặc đổ. Hãy in chậm hơn, in nhiều bản cùng lúc, thêm brim hoặc thêm một tường hỗ trợ bên cạnh."
-
-# AI Translated
-msgid "Only %1% mm² of this %2% mm tall object touches the plate. It may come loose or tip over."
-msgstr "Chỉ %1% mm² của vật thể cao %2% mm này chạm bàn in. Nó có thể bong ra hoặc đổ."
-
-# AI Translated
-msgid "A brim or raft holds it down."
-msgstr "Brim hoặc bè giữ nó lại."
-
-# AI Translated
-msgid "Add a brim (Others > Brim type), or turn the model so a larger side faces the bed."
-msgstr "Thêm brim (Khác > Loại brim), hoặc xoay mô hình để mặt lớn hơn hướng xuống bàn in."
-
-# AI Translated
-msgid "These layers print in as little as %1% s, less than the filament's layer time (%2% s), so they may not cool and can sag or curl. Print a second copy beside it, or lower the minimum speed for cooling."
-msgstr "Các lớp này in nhanh nhất chỉ %1% giây, ít hơn thời gian lớp của filament (%2% giây), nên có thể không kịp nguội và bị võng hoặc cong. Hãy in thêm một bản bên cạnh, hoặc giảm tốc độ tối thiểu khi làm mát."
-
-# AI Translated
-msgid "The whole plate at a glance: checks, print time and weight, size and position, key settings and unsaved changes."
-msgstr "Toàn bộ bàn in trong một cái nhìn: kiểm tra, thời gian in và khối lượng, kích thước và vị trí, cài đặt chính và các thay đổi chưa lưu."
-
-# AI Translated
-msgid "Whole plate"
-msgstr "Toàn bàn in"
-
-# AI Translated
-msgid "List where the sliced plate may fail: overhangs, long bridges, parts that start in mid-air, thin tall parts, small footprints and layers too short to cool."
-msgstr "Liệt kê nơi bàn in đã slice có thể lỗi: phần nhô, cầu dài, phần bắt đầu giữa không trung, phần mảnh và cao, đế nhỏ và lớp quá ngắn để nguội."
-
-# AI Translated
-msgid "Plate Report"
-msgstr "Báo cáo bàn in"
-
-# AI Translated
-msgid "The current plate at a glance: checks, print time and weight, size and position, key settings and unsaved changes."
-msgstr "Bàn in hiện tại trong một cái nhìn: kiểm tra, thời gian in và khối lượng, kích thước và vị trí, cài đặt chính và các thay đổi chưa lưu."
-
-# AI Translated
-msgid "Tick this to make the \"Open in OrcaSlicer\" buttons on model websites open the model in Forca."
-msgstr "Đánh dấu để các nút \"Open in OrcaSlicer\" trên trang web mô hình mở mô hình trong Forca."
-
-# AI Translated
-msgid "Printhead outline"
-msgstr "Đường viền đầu in"
-
-# AI Translated
-msgid "Add Pause at Color Change"
-msgstr "Thêm tạm dừng khi đổi màu"
-
-# AI Translated
-msgid "Remove the pause before this color change."
-msgstr "Xóa tạm dừng trước lần đổi màu này."
-
-# AI Translated
-msgid "Pause just before the last color change up to here on this layer. The filament change and its purge run after you resume."
-msgstr "Tạm dừng ngay trước lần đổi màu cuối cùng tính đến đây trên lớp này. Việc đổi filament và xả nhựa diễn ra sau khi bạn tiếp tục."
-
-# AI Translated
-msgid "Move the slider to or past a color change on this layer to pause before it."
-msgstr "Di chuyển thanh trượt tới hoặc qua một lần đổi màu trên lớp này để tạm dừng trước nó."
-
-# AI Translated
-msgid "The pause in the middle of the layer at %1% mm was left out: that layer no longer changes to filament %2% there. Move the bottom slider to a color change on that layer and add the pause again."
-msgstr "Đã bỏ qua lần tạm dừng giữa lớp ở %1% mm: lớp đó không còn đổi sang filament %2% ở đó nữa. Di chuyển thanh trượt dưới tới một lần đổi màu trên lớp đó và thêm tạm dừng lại."
-
-# AI Translated
-msgid "Pause in the middle of this layer, before the change to filament %1%"
-msgstr "Tạm dừng giữa lớp này, trước khi đổi sang filament %1%"
-
-# AI Translated
-msgid "Pause in the middle of this layer, before change %1% to filament %2%"
-msgstr "Tạm dừng giữa lớp này, trước lần đổi thứ %1% sang filament %2%"
-
-# AI Translated
-msgid "Delete Pause Before Change to Filament %1%"
-msgstr "Xóa tạm dừng trước khi đổi sang filament %1%"
-
-# AI Translated
-msgid "Delete Pause Before Change %1% to Filament %2%"
-msgstr "Xóa tạm dừng trước lần đổi thứ %1% sang filament %2%"
-
-# AI Translated
-msgid "Remove this pause in the middle of the layer. The color change stays."
-msgstr "Xóa tạm dừng giữa lớp này. Lần đổi màu vẫn giữ nguyên."
-
-# AI Translated
-msgid "Mid-layer"
-msgstr "Giữa lớp"
-
-# AI Translated
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Hiện tùy chọn khi nhập file STEP"
 

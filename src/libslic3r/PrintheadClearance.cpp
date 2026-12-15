@@ -1,6 +1,7 @@
 #include "PrintheadClearance.hpp"
 
 #include "PrintConfig.hpp"
+#include "Point.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -13,7 +14,8 @@ namespace Slic3r {
 
 PrintheadProfile::PrintheadProfile(std::vector<Ring> rings) : m_rings(std::move(rings))
 {
-    std::sort(m_rings.begin(), m_rings.end(), [](const Ring &a, const Ring &b) { return a.radius < b.radius; });
+    // Stable: two rings at the same radius are a vertical step, and their order (lower first) is the step's direction.
+    std::stable_sort(m_rings.begin(), m_rings.end(), [](const Ring &a, const Ring &b) { return a.radius < b.radius; });
     for (Ring &ring : m_rings) {
         ring.radius = std::max(0., ring.radius);
         ring.height = std::max(0., ring.height);
@@ -34,6 +36,16 @@ PrintheadProfile PrintheadProfile::from_config(const PrintConfig &config)
 {
     // The margin is kept by taking the head to hang that much lower than it was measured.
     const double margin      = std::max(0., config.printhead_clearance_margin.value);
+    if (! config.printhead_outline.values.empty()) {
+        // Points entered as "radius x height", in the order given: a step keeps its lower point first.
+        std::vector<Ring> rings;
+        rings.reserve(config.printhead_outline.values.size());
+        for (const Vec2d &point : config.printhead_outline.values)
+            rings.push_back({ point.x(), point.y() - margin });
+        PrintheadProfile profile(std::move(rings));
+        // An outline that never rises above the tip is no outline: nothing could be printed next to the nozzle.
+        return profile.max_surface_height() > 0. ? profile : PrintheadProfile();
+    }
     const double cone_radius = 0.5 * config.nozzle_cone_diameter.value;
     const double cone_height = config.nozzle_cone_height.value - margin;
     if (cone_radius <= 0. || cone_height <= 0.)

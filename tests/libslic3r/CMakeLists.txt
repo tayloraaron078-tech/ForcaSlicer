@@ -41,13 +41,17 @@ add_executable(${_TEST_NAME}_tests
     test_parallel_resolve.cpp
     test_preset_bundle_loading.cpp
     test_preset_collection.cpp
+    test_printer_asset_ref.cpp
     test_preset_setting_id.cpp
     test_preset_diff.cpp
+    test_profile_library.cpp
     test_publish_settings.cpp
+    test_small_area_infill_flow_compensation.cpp
     test_vendor_cache.cpp
     test_preset_options.cpp
     test_edge_grid.cpp
     test_elephant_foot_compensation.cpp
+    test_emboss.cpp
     test_expolygon.cpp
     test_exclusion_volumes.cpp
     test_fill_corner_smoothing.cpp
@@ -70,11 +74,13 @@ add_executable(${_TEST_NAME}_tests
     test_imex_arrange.cpp
     test_imex_helpers.cpp
     test_imex_zones.cpp
+    test_md5_header.cpp
     test_multimaterial_segmentation.cpp
     test_placeholder_parser.cpp
     test_png_read_write.cpp
     test_polygon.cpp
     test_printhead_clearance.cpp
+    test_toolpath_clearance.cpp
     test_mutable_polygon.cpp
     test_mutable_priority_queue.cpp
     test_minimum_spanning_tree.cpp
@@ -116,6 +122,7 @@ add_executable(${_TEST_NAME}_tests
 if (SLIC3R_CAD)
     target_sources(${_TEST_NAME}_tests PRIVATE
         test_caddocument.cpp
+        test_quotes.cpp
         test_sketchconstraints.cpp
         test_sketchedit.cpp
         test_sketchprofile.cpp

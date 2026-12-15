@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer 2.3.0-rc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 11:06-0600\n"
+"POT-Creation-Date: 2026-11-17 13:42+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Krzysztof Morga <<tlumaczeniebs@gmail.com>>\n"
 "Language-Team: \n"
@@ -15649,13 +15649,13 @@ msgstr "Modyfikator „%2%” (%1%) obiektu „%3%” (łącznie %4%) obejmuje c
 
 # AI Translated
 #, boost-format
-msgid "modifier \"%1%\" of \"%2%\" had no effect on the seam (it might not reach the centerline of the printed perimeter)"
-msgstr "modyfikator „%1%” obiektu „%2%” nie wpłynął na szew (może nie sięgać linii środkowej drukowanego obrysu)"
+msgid "modifier \"%1%\" of \"%2%\" had no effect on the seam"
+msgstr "modyfikator „%1%” obiektu „%2%” nie wpłynął na szew"
 
 # AI Translated
 #, boost-format
-msgid "modifier \"%1%\" of \"%2%\" (%3% in total) had no effect on the seam (it might not reach the centerline of the printed perimeter)"
-msgstr "modyfikator „%1%” obiektu „%2%” (łącznie %3%) nie wpłynął na szew (może nie sięgać linii środkowej drukowanego obrysu)"
+msgid "modifier \"%1%\" of \"%2%\" (%3% in total) had no effect on the seam"
+msgstr "modyfikator „%1%” obiektu „%2%” (łącznie %3%) nie wpłynął na szew"
 
 # AI Translated
 msgid "Seam placement may differ from expected."
@@ -15915,8 +15915,8 @@ msgid "Invalid recommended nozzle temperature range. The lower bound must be low
 msgstr "Nieprawidłowy zalecany zakres temperatur dyszy. Dolna granica musi być niższa niż górna."
 
 # AI Translated
-msgid "If you still want to print, you can enable the option in Preferences / Control / Slicing / Remove mixed temperature restriction."
-msgstr "Jeśli mimo to chcesz drukować, możesz włączyć opcję w Preferencje / Sterowanie / Cięcie / Usuń ograniczenie mieszanych temperatur."
+msgid "If you still want to print, you can enable the option in Preferences / Behaviour / Prepare / Remove mixed temperature restriction."
+msgstr "Jeśli mimo to chcesz drukować, możesz włączyć opcję w Preferencje / Zachowanie / Przygotowanie / Usuń ograniczenie mieszanych temperatur."
 
 msgid "No extrusions under current settings."
 msgstr "Brak ekstruzji przy obecnych ustawieniach."
@@ -19757,8 +19757,8 @@ msgid "Flow Compensation Model"
 msgstr "Model Kompensacji Przepływu"
 
 # AI Translated
-msgid "Flow Compensation Model, used to adjust the flow for small infill areas. The model is expressed as a comma separated pair of values for extrusion length and flow correction factor. Each pair is on a separate line, followed by a semicolon, in the following format: \"1.234, 5.678;\""
-msgstr "Model kompensacji przepływu, używany do korygowania przepływu w małych obszarach wypełnienia. Model wyraża się jako rozdzieloną przecinkiem parę wartości: długość ekstruzji i współczynnik korekcji przepływu. Każda para znajduje się w osobnym wierszu zakończonym średnikiem, w formacie: „1.234, 5.678;”"
+msgid "Flow Compensation Model, used to adjust the flow for small infill areas. The model is a curve through points, each a pair of an extrusion length in mm and a flow correction factor. An extrusion gets the factor the curve gives for its length. The points are edited on a graph or in a table in the editor that the button opens."
+msgstr "Model kompensacji przepływu, używany do korygowania przepływu w małych obszarach wypełnienia. Model jest krzywą przechodzącą przez punkty, z których każdy to para: długość ekstruzji w mm i współczynnik korekcji przepływu. Każda ekstruzja otrzymuje współczynnik, który krzywa wyznacza dla jej długości. Punkty edytuje się na wykresie lub w tabeli w edytorze otwieranym przyciskiem."
 
 msgid "Maximum speed X"
 msgstr "Maksymalna prędkość X"
@@ -39354,6 +39354,224 @@ msgstr "Szacowany czas:"
 msgid "Remaining time:"
 msgstr "Pozostały czas:"
 
+# AI Translated
+msgid "Visible range"
+msgstr "Zakres widoku"
+
+# AI Translated
+msgid "Minimum"
+msgstr "Min."
+
+# AI Translated
+msgid "Maximum"
+msgstr "Maks."
+
+# AI Translated
+msgid "Show range"
+msgstr "Zakres"
+
+# AI Translated
+msgid "Show table"
+msgstr "Tabela"
+
+msgid ""
+"Touchpad: two-finger scroll moves the graph in both directions.\n"
+"Pinch zooms both axes around the pointer."
+msgstr ""
+"Touchpad: dwa palce przesuwają wykres w obu kierunkach.\n"
+"Szczypanie skaluje obie osie wokół wskaźnika."
+
+# AI Translated
+#. TRN The four %s are names of modifier keys, in this order: Shift (move vertically), Ctrl (zoom horizontally),
+#. then Ctrl and Shift (zoom vertically). Ctrl is the Command key on macOS. Keep the placeholders in this order.
+#, c-format, boost-format
+msgid ""
+"Drag a point to move it, or edit its values in the table.\n"
+"\n"
+"Mouse wheel: move horizontally.\n"
+"%s + mouse wheel: move vertically.\n"
+"%s + mouse wheel: zoom horizontally.\n"
+"%s + %s + mouse wheel: zoom vertically.\n"
+"\n"
+"Show range: enter exact bounds and press Enter or Apply.\n"
+"Show table: show or hide the point values.\n"
+"Reset View: show the full curve.\n"
+"Reset to defaults: restore the model's default points."
+msgstr ""
+"Przeciągnij punkt lub zmień jego wartości w tabeli.\n"
+"\n"
+"Kółko myszy: przesuwanie w poziomie.\n"
+"%s + kółko: przesuwanie w pionie.\n"
+"%s + kółko: skalowanie w poziomie.\n"
+"%s + %s + kółko: skalowanie w pionie.\n"
+"\n"
+"Zakres: podaj dokładne granice i naciśnij Enter lub „Zastosuj”.\n"
+"Tabela: pokaż lub ukryj wartości punktów.\n"
+"Cała krzywa: pokaż całą krzywą.\n"
+"Domyślne punkty: przywróć domyślne punkty modelu."
+
+# AI Translated
+msgid "Middle mouse button: drag to pan both axes."
+msgstr "Środkowy przycisk: przeciągnij obie osie."
+
+# AI Translated
+msgid "Graph controls"
+msgstr "Obsługa"
+
+# AI Translated
+msgid "Reset View"
+msgstr "Cała krzywa"
+
+# AI Translated
+msgid "Show the full curve."
+msgstr "Pokaż całą krzywą."
+
+# AI Translated
+msgid "Export CSV"
+msgstr "Eksport CSV"
+
+# AI Translated
+msgid "Export the current points to CSV. This does not save changes to the preset."
+msgstr "Eksport punktów do CSV. Zmiany profilu nie zostaną zapisane."
+
+msgid "Import CSV"
+msgstr "Wczytaj CSV"
+
+# AI Translated
+#, c-format, boost-format
+msgid "Maximum number of points: %d."
+msgstr "Maks. liczba punktów: %d."
+
+# AI Translated
+msgid "Import points from two CSV columns in table order. Comma or semicolon separators are supported."
+msgstr "Import punktów z dwóch kolumn CSV w kolejności tabeli. Separator: przecinek lub średnik."
+
+msgid "Add point"
+msgstr "Dodaj punkt"
+
+msgid "Remove point"
+msgstr "Usuń punkt"
+
+# AI Translated
+msgid "Reset to defaults"
+msgstr "Domyślne punkty"
+
+# AI Translated
+msgid "CSV files (*.csv)|*.csv"
+msgstr "Pliki CSV (*.csv)|*.csv"
+
+# AI Translated
+msgid "Could not read the CSV file."
+msgstr "Nie można odczytać CSV."
+
+# AI Translated
+#. TRN %d is a one-based line number of the CSV text, %s is the error found in that line.
+#, c-format, boost-format
+msgid "CSV line %d: %s"
+msgstr "Wiersz CSV %d: %s"
+
+# AI Translated
+msgid "Could not write the CSV file."
+msgstr "Nie można zapisać CSV."
+
+# AI Translated
+#. TRN %d is a one-based table row number, %s is the validation message for that row.
+#, c-format, boost-format
+msgid "Table row %d: %s"
+msgstr "Wiersz tabeli %d: %s"
+
+# AI Translated
+#. TRN A line of the tooltip of a graph point. %1% is the name of an axis, e.g. "Extrusion length (mm)", %2% is the point's value on that axis.
+#, boost-format
+msgid "%1%: %2%"
+msgstr "%1%: %2%"
+
+# AI Translated
+msgid "Changes only the visible range of the graph, not the model values. Press Enter or Apply to update."
+msgstr "Zmienia tylko zakres wykresu, nie model. Naciśnij Enter lub „Zastosuj”, aby odświeżyć."
+
+# AI Translated
+#, c-format, boost-format
+msgid "Allowed range: %s to %s."
+msgstr "Dozwolone: %s do %s."
+
+# AI Translated
+msgid ""
+"Drag points on the graph or edit their extrusion length and flow correction factor in the table.\n"
+"Lengths and factors must strictly increase. The first length must be 0 and the last factor must be 1."
+msgstr ""
+"Przeciągaj punkty wykresu lub zmieniaj długość ekstruzji i wsp. korekty przepływu w tabeli.\n"
+"Długości i współczynniki muszą ściśle rosnąć. Pierwsza długość to 0, ostatni współczynnik to 1."
+
+# AI Translated
+msgid "Extrusion length (mm)"
+msgstr "Dł. ekstruzji (mm)"
+
+# AI Translated
+msgid "Flow correction factor"
+msgstr "Wsp. korekty przepływu"
+
+# AI Translated
+msgid "CSV must contain exactly two columns per line."
+msgstr "Każdy wiersz CSV musi mieć dwie kolumny."
+
+# AI Translated
+msgid "The curve contains too many points."
+msgstr "Krzywa zawiera za dużo punktów."
+
+# AI Translated
+msgid "The CSV file contains no points."
+msgstr "Plik CSV nie zawiera punktów."
+
+# AI Translated
+msgid "Enter finite bounds with minimum less than maximum."
+msgstr "Podaj skończone granice: minimum poniżej maksimum."
+
+# AI Translated
+msgid "Visible range bounds are outside the allowed limits."
+msgstr "Widoczny zakres wykracza poza dozwolone granice."
+
+# AI Translated
+msgid "The visible range is too small."
+msgstr "Widoczny zakres jest zbyt mały."
+
+# AI Translated
+msgid "Enter a finite number in each cell."
+msgstr "Skończona liczba w każdej komórce."
+
+# AI Translated
+msgid "The model must contain at least two points."
+msgstr "Model musi mieć co najmniej dwa punkty."
+
+# AI Translated
+msgid "The first extrusion length must be 0."
+msgstr "Pierwsza długość ekstruzji ma być 0."
+
+# AI Translated
+msgid "Extrusion lengths must strictly increase."
+msgstr "Długości ekstruzji muszą ściśle rosnąć."
+
+# AI Translated
+msgid "Flow correction factors must strictly increase."
+msgstr "Wsp. korekty przepływu muszą ściśle rosnąć."
+
+# AI Translated
+msgid "The last flow correction factor must be 1."
+msgstr "Ostatni wsp. korekty przepływu musi być 1."
+
+# AI Translated
+msgid "The extrusion length limit depends on the current printer's bed size and model points."
+msgstr "Limit długości ekstruzji zależy od rozmiaru stołu bieżącej drukarki i punktów modelu."
+
+# AI Translated
+msgid "The model is empty. No flow compensation will be applied."
+msgstr "Model jest pusty. Brak kompensacji przepływu."
+
+#. TRN %s is the reason the small area flow compensation model is invalid.
+#, c-format, boost-format
+msgid "Flow Compensation Model: %s"
+msgstr "Model Kompensacji Przepływu: %s"
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -40294,6 +40512,449 @@ msgstr "Aby połączyć Codex (w aplikacji desktopowej ChatGPT albo w aplikacji 
 # AI Translated
 msgid "For another app that can use MCP servers, such as LM Studio or a chat app running a local model, Grok or another AI: add a Streamable HTTP server with the address and Authorization header below. Apps that read an mcp.json file, such as LM Studio, take it as it is."
 msgstr "Dla innej aplikacji, która potrafi korzystać z serwerów MCP, np. LM Studio albo aplikacji czatu z modelem lokalnym, Grokiem lub inną AI: dodaj serwer Streamable HTTP z poniższym adresem i nagłówkiem Authorization. Aplikacje odczytujące plik mcp.json, takie jak LM Studio, przyjmą go bez zmian."
+
+# AI Translated
+msgid "Nonplanar ironing was not used. It needs the printhead outline in the printer settings and a single object on the plate, without supports, a prime tower, a draft shield or a skirt taller than one layer."
+msgstr "Nieplanarne prasowanie nie zostało użyte. Wymaga obrysu głowicy w ustawieniach drukarki i jednego obiektu na płycie, bez podpór, wieży czyszczącej, osłony przeciwprzeciągowej i skirtu wyższego niż jedna warstwa."
+
+# AI Translated
+msgid "Part of the model is steeper than the printhead can follow, which is about %1%°. Nonplanar ironing was not used there."
+msgstr "Część modelu jest bardziej stroma, niż głowica może podążać, czyli około %1%°. Tam nieplanarne prasowanie nie zostało użyte."
+
+# AI Translated
+msgid "Nonplanar top surface was not used. It needs the printhead outline in the printer settings and a single object on the plate, without supports, a prime tower, a draft shield or a skirt taller than one layer."
+msgstr "Nieplanarna górna powierzchnia nie została użyta. Wymaga obrysu głowicy w ustawieniach drukarki i jednego obiektu na płycie, bez podpór, wieży czyszczącej, osłony przeciwprzeciągowej i skirtu wyższego niż jedna warstwa."
+
+# AI Translated
+msgid "Part of the model is steeper than the printhead can follow, which is about %1%°. Nonplanar top surface was not used there."
+msgstr "Część modelu jest bardziej stroma, niż głowica może podążać, czyli około %1%°. Tam nieplanarna górna powierzchnia nie została użyta."
+
+# AI Translated
+msgid "Nozzle tip diameter"
+msgstr "Średnica końcówki dyszy"
+
+# AI Translated
+msgid "Diameter of the flat at the very tip of the nozzle. Used to keep the printhead clear of the print in nonplanar printing."
+msgstr "Średnica płaskiej części na samym końcu dyszy. Służy do utrzymania głowicy z dala od wydruku przy druku nieplanarnym."
+
+# AI Translated
+msgid "Nozzle cone diameter"
+msgstr "Średnica stożka dyszy"
+
+# AI Translated
+msgid "Diameter of the nozzle where its cone ends: the top of the cone, or the lower edge of the silicone sock. 0 means the printhead's outline is not known, and nonplanar printing is not available."
+msgstr "Średnica dyszy w miejscu, gdzie kończy się jej stożek: na górze stożka lub na dolnej krawędzi silikonowej skarpety. 0 oznacza, że obrys głowicy nie jest znany i druk nieplanarny jest niedostępny."
+
+# AI Translated
+msgid "Nozzle cone height"
+msgstr "Wysokość stożka dyszy"
+
+# AI Translated
+msgid "Height above the nozzle tip at which the nozzle cone diameter is measured."
+msgstr "Wysokość nad końcówką dyszy, na której mierzona jest średnica stożka dyszy."
+
+# AI Translated
+msgid "Distance to printhead body"
+msgstr "Odległość do korpusu głowicy"
+
+# AI Translated
+msgid "Distance from the centre of the nozzle to the nearest part of the printhead that hangs low beside it: a fan duct, the shroud or the heater block. 0 means nothing hangs lower than the top of the nozzle cone."
+msgstr "Odległość od środka dyszy do najbliższej części głowicy, która wisi nisko obok niej: kanału wentylatora, osłony lub bloku grzejnego. 0 oznacza, że nic nie wisi niżej niż górna krawędź stożka dyszy."
+
+# AI Translated
+msgid "Printhead body height"
+msgstr "Wysokość korpusu głowicy"
+
+# AI Translated
+msgid "Height above the nozzle tip of the lowest part of the printhead beside the nozzle."
+msgstr "Wysokość nad końcówką dyszy najniższej części głowicy obok dyszy."
+
+# AI Translated
+msgid "Printhead clearance margin"
+msgstr "Margines prześwitu głowicy"
+
+# AI Translated
+msgid "Distance kept between the printhead and the print in nonplanar printing, on top of the outline above. It covers what the outline does not: measuring error and the corners of the layers."
+msgstr "Odległość utrzymywana między głowicą a wydrukiem przy druku nieplanarnym, dodatkowo do powyższego obrysu. Pokrywa to, czego obrys nie obejmuje: błąd pomiaru i narożniki warstw."
+
+# AI Translated
+msgid "Nonplanar ironing"
+msgstr "Nieplanarne prasowanie"
+
+# AI Translated
+msgid "Iron a gentle slope in one pass that follows the model's surface across its layers, instead of ironing the step of each layer flat. The nozzle moves down beside material that is already printed, so this needs the printhead outline in the printer settings, and it is only used where that outline shows the printhead stays clear. Needs a single object on the plate, without supports or a prime tower."
+msgstr "Prasuje łagodne zbocze jednym przejściem, które podąża za powierzchnią modelu przez jego warstwy, zamiast prasować płasko stopień każdej warstwy. Dysza schodzi w dół obok już wydrukowanego materiału, więc wymaga to obrysu głowicy w ustawieniach drukarki i jest używane tylko tam, gdzie obrys pokazuje, że głowica pozostaje wolna. Wymaga jednego obiektu na płycie, bez podpór i wieży czyszczącej."
+
+# AI Translated
+msgid "Nonplanar top surface"
+msgstr "Nieplanarna górna powierzchnia"
+
+# AI Translated
+msgid "Print the top surface of a gentle slope as one skin that follows the model's surface, instead of the steps of its layers. The layers under it end one layer lower, and the skin is printed over them when the slope's last layer is done. The nozzle moves down beside material that is already printed, so this needs the printhead outline in the printer settings, and it is only used where that outline shows the printhead stays clear. Needs a single object on the plate, without supports or a prime tower. Experimental."
+msgstr "Drukuje górną powierzchnię łagodnego zbocza jako jedną skórę, która podąża za powierzchnią modelu, zamiast stopni jego warstw. Warstwy pod nią kończą się o jedną warstwę niżej, a skóra jest drukowana na nich, gdy skończy się ostatnia warstwa zbocza. Dysza schodzi w dół obok już wydrukowanego materiału, więc wymaga to obrysu głowicy w ustawieniach drukarki i jest używane tylko tam, gdzie obrys pokazuje, że głowica pozostaje wolna. Wymaga jednego obiektu na płycie, bez podpór i wieży czyszczącej. Eksperymentalne."
+
+# AI Translated
+msgid "Other app (MCP, local program)"
+msgstr "Inna aplikacja (MCP, program lokalny)"
+
+# AI Translated
+msgid "Models the AI may pick at random:"
+msgstr "Modele, które AI może losowo wybrać:"
+
+# AI Translated
+msgid "Forca's built-in test models"
+msgstr "Wbudowane modele testowe Forca"
+
+# AI Translated
+msgid "Choose folder..."
+msgstr "Wybierz folder..."
+
+# AI Translated
+msgid "Use built-in"
+msgstr "Użyj wbudowanych"
+
+# AI Translated
+msgid "Choose a folder of models the AI may pick from"
+msgstr "Wybierz folder modeli, z którego AI może wybierać"
+
+# AI Translated
+msgid "Install NumPy"
+msgstr "Zainstaluj NumPy"
+
+# AI Translated
+msgid "Downloads NumPy from the internet (pypi.org) into Forca's Python, for the scripts the AI runs at the Advanced level and for plugins."
+msgstr "Pobiera NumPy z internetu (pypi.org) do Pythona Forca, dla skryptów uruchamianych przez AI na poziomie Zaawansowany i dla wtyczek."
+
+# AI Translated
+msgid "Forca will download NumPy from the internet (pypi.org) and add it to Forca's Python, where the AI's scripts and your plugins can use it. Continue?"
+msgstr "Forca pobierze NumPy z internetu (pypi.org) i doda go do Pythona Forca, gdzie będą mogły z niego korzystać skrypty AI i Twoje wtyczki. Kontynuować?"
+
+# AI Translated
+msgid "NumPy could not be installed:\n%1%"
+msgstr "Nie udało się zainstalować NumPy:\n%1%"
+
+# AI Translated
+msgid "NumPy for the AI's Python scripts: installing..."
+msgstr "NumPy dla skryptów Python AI: instalowanie..."
+
+# AI Translated
+msgid "NumPy for the AI's Python scripts: installed"
+msgstr "NumPy dla skryptów Python AI: zainstalowano"
+
+# AI Translated
+msgid "NumPy for the AI's Python scripts: not installed"
+msgstr "NumPy dla skryptów Python AI: nie zainstalowano"
+
+# AI Translated
+msgid "For an app that only starts local MCP servers (a \"command\", not an address): Forca's forca-mcp program passes its messages to Forca AI, with no Node.js needed. Add the \"forca\" entry below to the app's \"mcpServers\" settings. It finds the key by itself, so a new key needs no change here."
+msgstr "Dla aplikacji, która uruchamia tylko lokalne serwery MCP (\"command\", nie adres): program forca-mcp Forca przekazuje jej wiadomości do Forca AI, bez potrzeby Node.js. Dodaj poniższy wpis \"forca\" do ustawień \"mcpServers\" aplikacji. Sam znajduje klucz, więc nowy klucz nie wymaga tu żadnej zmiany."
+
+# AI Translated
+msgid "Print Risks found %1% place on this plate that may fail. View > Print Risks shows where and what to try."
+msgid_plural "Print Risks found %1% places on this plate that may fail. View > Print Risks shows where and what to try."
+msgstr[0] "Ryzyka wydruku znalazły na tej płycie %1% miejsce, które może się nie udać. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
+msgstr[1] "Ryzyka wydruku znalazły na tej płycie %1% miejsca, które mogą się nie udać. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
+msgstr[2] "Ryzyka wydruku znalazły na tej płycie %1% miejsc, które mogą się nie udać. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
+
+# AI Translated
+msgid "Plate report: no warnings."
+msgstr "Raport płyty: brak ostrzeżeń."
+
+# AI Translated
+msgid "Plate report: %1% warning."
+msgid_plural "Plate report: %1% warnings."
+msgstr[0] "Raport płyty: %1% ostrzeżenie."
+msgstr[1] "Raport płyty: %1% ostrzeżenia."
+msgstr[2] "Raport płyty: %1% ostrzeżeń."
+
+# AI Translated
+msgid "Open the plate report"
+msgstr "Otwórz raport płyty"
+
+# AI Translated
+msgid "Part of the plate is outside the printable area. Move the objects onto the bed."
+msgstr "Część płyty jest poza obszarem drukowania. Przesuń obiekty na stół."
+
+# AI Translated
+msgid "The objects are %1% mm tall, taller than the printable height (%2% mm)."
+msgstr "Obiekty mają %1% mm wysokości, więcej niż wysokość drukowania (%2% mm)."
+
+# AI Translated
+msgid "The objects are %1% mm tall, close to the printable height (%2% mm)."
+msgstr "Obiekty mają %1% mm wysokości, blisko wysokości drukowania (%2% mm)."
+
+# AI Translated
+msgid "An object is %1% mm from the edge of the bed, where the first layer sticks least on many printers."
+msgstr "Obiekt jest %1% mm od krawędzi stołu, gdzie na wielu drukarkach pierwsza warstwa trzyma się najsłabiej."
+
+# AI Translated
+msgid "Layer height %1% mm is above %2% mm, the most a %3% mm nozzle prints well: layers may not stick to each other."
+msgstr "Wysokość warstwy %1% mm przekracza %2% mm, najwięcej, ile dysza %3% mm dobrze drukuje: warstwy mogą się ze sobą nie łączyć."
+
+# AI Translated
+msgid "First layer height %1% mm is above %2% mm, the most a %3% mm nozzle prints well: it may not stick to the bed."
+msgstr "Wysokość pierwszej warstwy %1% mm przekracza %2% mm, najwięcej, ile dysza %3% mm dobrze drukuje: może nie przylgnąć do stołu."
+
+# AI Translated
+msgid "%1%: nozzle temperature %2% °C is outside the filament's recommended %3% to %4% °C."
+msgstr "%1%: temperatura dyszy %2% °C jest poza zalecanym zakresem filamentu od %3% do %4% °C."
+
+# AI Translated
+msgid "The filaments' nozzle temperatures are %1% °C apart. Check that they can print together."
+msgstr "Temperatury dyszy filamentów różnią się o %1% °C. Sprawdź, czy można je drukować razem."
+
+# AI Translated
+msgid "The filaments' bed temperatures on this plate are %1% °C apart; the bed can only be at one of them."
+msgstr "Temperatury stołu filamentów na tej płycie różnią się o %1% °C; stół może mieć tylko jedną z nich."
+
+# AI Translated
+msgid "%1% risk found"
+msgid_plural "%1% risks found"
+msgstr[0] "Znaleziono %1% ryzyko"
+msgstr[1] "Znaleziono %1% ryzyka"
+msgstr[2] "Znaleziono %1% ryzyk"
+
+# AI Translated
+msgid "Thin and tall"
+msgstr "Cienkie i wysokie"
+
+# AI Translated
+msgid "Small footprint"
+msgstr "Mała powierzchnia styku"
+
+# AI Translated
+msgid "Short layers"
+msgstr "Krótkie warstwy"
+
+# AI Translated
+msgid "%1% not taken care of."
+msgid_plural "%1% not taken care of."
+msgstr[0] "%1% nierozwiązane."
+msgstr[1] "%1% nierozwiązane."
+msgstr[2] "%1% nierozwiązanych."
+
+# AI Translated
+msgid "Plate report"
+msgstr "Raport płyty"
+
+# AI Translated
+msgid "Copy as text"
+msgstr "Kopiuj jako tekst"
+
+# AI Translated
+msgid "The plate report is for FFF prints only."
+msgstr "Raport płyty jest tylko dla wydruków FFF."
+
+# AI Translated
+msgid "Plate %1%"
+msgstr "Płyta %1%"
+
+# AI Translated
+msgid "This plate is empty."
+msgstr "Ta płyta jest pusta."
+
+# AI Translated
+msgid "Checks"
+msgstr "Kontrole"
+
+# AI Translated
+msgid "Nothing to point out."
+msgstr "Nic do zgłoszenia."
+
+# AI Translated
+msgid "Nothing to point out. Slice the plate to add the slicer's own checks."
+msgstr "Nic do zgłoszenia. Potnij płytę, aby dodać własne kontrole slicera."
+
+# AI Translated
+msgid "Slice the plate to check it for risks."
+msgstr "Potnij płytę, aby sprawdzić ryzyka."
+
+# AI Translated
+msgid "The Print Risks button shows where and what to try."
+msgstr "Przycisk Ryzyka wydruku pokazuje gdzie i co wypróbować."
+
+# AI Translated
+msgid "Slice the plate to see its print time and weight."
+msgstr "Potnij płytę, aby zobaczyć czas druku i wagę."
+
+# AI Translated
+msgid "Print time:"
+msgstr "Czas druku:"
+
+# AI Translated
+msgid "Filament:"
+msgstr "Filament:"
+
+# AI Translated
+msgid "%1% g, %2% m"
+msgstr "%1% g, %2% m"
+
+# AI Translated
+msgid "Cost:"
+msgstr "Koszt:"
+
+# AI Translated
+msgid "Layers:"
+msgstr "Warstwy:"
+
+# AI Translated
+msgid "Filament changes:"
+msgstr "Zmiany filamentu:"
+
+# AI Translated
+msgid "%1% x %2% x %3% mm"
+msgstr "%1% x %2% x %3% mm"
+
+# AI Translated
+msgid "Position:"
+msgstr "Pozycja:"
+
+# AI Translated
+msgid "centre at X %1%, Y %2% (bed centre X %3%, Y %4%)"
+msgstr "środek w X %1%, Y %2% (środek stołu X %3%, Y %4%)"
+
+# AI Translated
+msgid "Bed:"
+msgstr "Stół:"
+
+# AI Translated
+msgid "%1% x %2% mm"
+msgstr "%1% x %2% mm"
+
+# AI Translated
+msgid "Objects:"
+msgstr "Obiekty:"
+
+# AI Translated
+msgid "The project has %1% plate; this report covers one."
+msgid_plural "The project has %1% plates; this report covers one."
+msgstr[0] "Projekt ma %1% płytę; ten raport obejmuje jedną."
+msgstr[1] "Projekt ma %1% płyty; ten raport obejmuje jedną."
+msgstr[2] "Projekt ma %1% płyt; ten raport obejmuje jedną."
+
+# AI Translated
+msgid "Process:"
+msgstr "Proces:"
+
+# AI Translated
+msgid "Filament %1%: %2%"
+msgstr "Filament %1%: %2%"
+
+# AI Translated
+msgid "Changed and not saved"
+msgstr "Zmienione i niezapisane"
+
+# AI Translated
+msgid "None. The presets are as saved."
+msgstr "Brak. Ustawienia są takie, jak zapisano."
+
+# AI Translated
+msgid "%1% mm wide"
+msgstr "%1% mm szerokości"
+
+# AI Translated
+msgid "%1% mm² on the plate"
+msgstr "%1% mm² na płycie"
+
+# AI Translated
+msgid "%1% s per layer"
+msgstr "%1% s na warstwę"
+
+# AI Translated
+msgid "Brim or raft"
+msgstr "Brim lub tratwa"
+
+# AI Translated
+msgid "This part is about %1% mm wide and stands %2% mm tall. The nozzle can make it wobble or knock it off. Print it slower, print several copies together, add a brim, or add a support wall beside it."
+msgstr "Ta część ma około %1% mm szerokości i %2% mm wysokości. Dysza może ją rozkołysać lub przewrócić. Drukuj wolniej, drukuj kilka kopii razem, dodaj brim albo ściankę podporową obok."
+
+# AI Translated
+msgid "Only %1% mm² of this %2% mm tall object touches the plate. It may come loose or tip over."
+msgstr "Tylko %1% mm² tego obiektu o wysokości %2% mm dotyka płyty. Może się oderwać lub przewrócić."
+
+# AI Translated
+msgid "A brim or raft holds it down."
+msgstr "Brim lub tratwa je przytrzymuje."
+
+# AI Translated
+msgid "Add a brim (Others > Brim type), or turn the model so a larger side faces the bed."
+msgstr "Dodaj brim (Inne > Rodzaj brimu) albo obróć model tak, aby większa strona była skierowana do stołu."
+
+# AI Translated
+msgid "These layers print in as little as %1% s, less than the filament's layer time (%2% s), so they may not cool and can sag or curl. Print a second copy beside it, or lower the minimum speed for cooling."
+msgstr "Te warstwy drukują się nawet w %1% s, krócej niż czas warstwy filamentu (%2% s), więc mogą nie ostygnąć i opaść lub się zawinąć. Wydrukuj obok drugą kopię albo obniż minimalną prędkość dla chłodzenia."
+
+# AI Translated
+msgid "The whole plate at a glance: checks, print time and weight, size and position, key settings and unsaved changes."
+msgstr "Cała płyta w skrócie: kontrole, czas druku i waga, rozmiar i pozycja, kluczowe ustawienia i niezapisane zmiany."
+
+# AI Translated
+msgid "Whole plate"
+msgstr "Cała płyta"
+
+# AI Translated
+msgid "List where the sliced plate may fail: overhangs, long bridges, parts that start in mid-air, thin tall parts, small footprints and layers too short to cool."
+msgstr "Wypisuje, gdzie pocięta płyta może zawieść: nawisy, długie mosty, części zaczynające się w powietrzu, cienkie wysokie części, małe powierzchnie styku i warstwy zbyt krótkie, by ostygnąć."
+
+# AI Translated
+msgid "Plate Report"
+msgstr "Raport płyty"
+
+# AI Translated
+msgid "The current plate at a glance: checks, print time and weight, size and position, key settings and unsaved changes."
+msgstr "Bieżąca płyta w skrócie: kontrole, czas druku i waga, rozmiar i pozycja, kluczowe ustawienia i niezapisane zmiany."
+
+# AI Translated
+msgid "Tick this to make the \"Open in OrcaSlicer\" buttons on model websites open the model in Forca."
+msgstr "Zaznacz, aby przyciski \"Open in OrcaSlicer\" na stronach z modelami otwierały model w Forca."
+
+# AI Translated
+msgid "Printhead outline"
+msgstr "Obrys głowicy"
+
+# AI Translated
+msgid "Add Pause at Color Change"
+msgstr "Dodaj pauzę przy zmianie koloru"
+
+# AI Translated
+msgid "Remove the pause before this color change."
+msgstr "Usuwa pauzę przed tą zmianą koloru."
+
+# AI Translated
+msgid "Pause just before the last color change up to here on this layer. The filament change and its purge run after you resume."
+msgstr "Wstrzymuje tuż przed ostatnią zmianą koloru do tego miejsca na tej warstwie. Zmiana filamentu i jego czyszczenie nastąpią po wznowieniu."
+
+# AI Translated
+msgid "Move the slider to or past a color change on this layer to pause before it."
+msgstr "Przesuń suwak do zmiany koloru na tej warstwie lub za nią, aby wstrzymać przed nią."
+
+# AI Translated
+msgid "The pause in the middle of the layer at %1% mm was left out: that layer no longer changes to filament %2% there. Move the bottom slider to a color change on that layer and add the pause again."
+msgstr "Pominięto pauzę w środku warstwy na %1% mm: ta warstwa nie zmienia już tam filamentu na %2%. Przesuń dolny suwak do zmiany koloru na tej warstwie i dodaj pauzę ponownie."
+
+# AI Translated
+msgid "Pause in the middle of this layer, before the change to filament %1%"
+msgstr "Pauza w środku tej warstwy, przed zmianą na filament %1%"
+
+# AI Translated
+msgid "Pause in the middle of this layer, before change %1% to filament %2%"
+msgstr "Pauza w środku tej warstwy, przed %1%. zmianą na filament %2%"
+
+# AI Translated
+msgid "Delete Pause Before Change to Filament %1%"
+msgstr "Usuń pauzę przed zmianą na filament %1%"
+
+# AI Translated
+msgid "Delete Pause Before Change %1% to Filament %2%"
+msgstr "Usuń pauzę przed %1%. zmianą na filament %2%"
+
+# AI Translated
+msgid "Remove this pause in the middle of the layer. The color change stays."
+msgstr "Usuwa tę pauzę w środku warstwy. Zmiana koloru pozostaje."
+
+# AI Translated
+msgid "Mid-layer"
+msgstr "Środek warstwy"
 
 # AI Translated
 msgid "Metal stickiness"
@@ -41636,6 +42297,171 @@ msgid "Where the print journal is kept: a Forca Academy folder in the place you 
 msgstr "Gdzie przechowywany jest dziennik wydruków: folder Forca Academy w wybranym miejscu, ze zwykłymi plikami Markdown i JSON. AI, które go czyta, zaczyna od AGENTS.md."
 
 # AI Translated
+msgid "Forca AI"
+msgstr "Forca AI"
+
+# AI Translated
+msgid "The AI is sending this print to %s in %d s (print grant #%d)."
+msgstr "AI wyśle ten wydruk do %s za %d s (zezwolenie na druk #%d)."
+
+# AI Translated
+msgid "Within this grant the AI may start prints itself, with no click from you: Forca counts down 10 seconds (you can cancel) and sends the print - through its print dialog for a Bambu printer, by uploading and starting it for a Klipper or Flashforge printer. It only sends to an idle printer whose bed is clear, and only when there is nothing to ask you. A wrong print can still damage your printer or waste filament, and a printer running unattended is a fire risk: give only what you are comfortable with. The grant ends when it is used up, when time runs out, when you revoke it, choose Guarded, or restart Forca."
+msgstr "W ramach tego zezwolenia AI może sama uruchamiać wydruki, bez Twojego kliknięcia: Forca odlicza 10 sekund (możesz anulować) i wysyła wydruk, przez swoje okno drukowania w przypadku drukarki Bambu, a przez przesłanie i uruchomienie w przypadku drukarki Klipper lub Flashforge. Wysyła tylko do bezczynnej drukarki z wolnym stołem i tylko wtedy, gdy nie ma o co Cię pytać. Błędny wydruk nadal może uszkodzić drukarkę lub zmarnować filament, a drukarka pracująca bez nadzoru stwarza ryzyko pożaru: daj tylko tyle, ile Ci odpowiada. Zezwolenie kończy się, gdy zostanie wykorzystane, gdy minie czas, gdy je cofniesz, wybierzesz Guarded lub uruchomisz Forca ponownie."
+
+# AI Translated
+msgid "Print Risks found %1% place on this plate that may fail, with no support under it. View > Print Risks shows where and what to try."
+msgid_plural "Print Risks found %1% places on this plate that may fail, with no support under them. View > Print Risks shows where and what to try."
+msgstr[0] "Ryzyka wydruku znalazły na tej płycie %1% miejsce, które może się nie udać, bez podpory pod spodem. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
+msgstr[1] "Ryzyka wydruku znalazły na tej płycie %1% miejsca, które mogą się nie udać, bez podpory pod spodem. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
+msgstr[2] "Ryzyka wydruku znalazły na tej płycie %1% miejsc, które mogą się nie udać, bez podpory pod spodem. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
+
+# AI Translated
+msgid "Pause view"
+msgstr "Wstrzymaj podgląd"
+
+# AI Translated
+msgid "Show live view"
+msgstr "Pokaż podgląd na żywo"
+
+# AI Translated
+msgid "The live view is paused."
+msgstr "Podgląd na żywo jest wstrzymany."
+
+# AI Translated
+msgid "The camera does not answer. It shows one viewer at a time: close its view in Flashforge's app or another slicer, then select Retry. A camera set up in Flashforge's app streams on port 8080."
+msgstr "Kamera nie odpowiada. Pokazuje obraz tylko jednemu widzowi naraz: zamknij jej podgląd w aplikacji Flashforge lub w innym slicerze, a następnie wybierz Ponów. Kamera skonfigurowana w aplikacji Flashforge nadaje na porcie 8080."
+
+# AI Translated
+msgid "Overhang"
+msgstr "Nawis"
+
+# AI Translated
+msgid "Long bridge"
+msgstr "Długi most"
+
+# AI Translated
+msgid "Floating island"
+msgstr "Wisząca wyspa"
+
+# AI Translated
+msgid "%1% mm"
+msgstr "%1% mm"
+
+# AI Translated
+msgid "%1% to %2% mm"
+msgstr "od %1% do %2% mm"
+
+# AI Translated
+msgid "reaches %1% mm"
+msgstr "wystaje %1% mm"
+
+# AI Translated
+msgid "%1% mm span"
+msgstr "rozpiętość %1% mm"
+
+# AI Translated
+msgid "%1% mm² area"
+msgstr "pole %1% mm²"
+
+# AI Translated
+msgid "This overhang reaches %1% mm past the layer below, farther than the support threshold angle (%2%°) allows without support. It may curl up or droop."
+msgstr "Ten nawis wystaje %1% mm poza warstwę pod nim, dalej, niż bez podpory pozwala kąt progowy podpory (%2%°). Może się podwinąć lub opaść."
+
+# AI Translated
+msgid "Turn on support, or turn the model so this side faces the bed."
+msgstr "Włącz podpory albo obróć model tak, aby ta strona była skierowana do stołu."
+
+# AI Translated
+msgid "This bridge spans about %1% mm, more than Max bridge length (%2% mm). Long bridges sag."
+msgstr "Ten most ma rozpiętość około %1% mm, więcej niż Maksymalna długość mostu (%2% mm). Długie mosty się uginają."
+
+# AI Translated
+msgid "Turn on support, or try Thick external bridges and a lower bridge speed."
+msgstr "Włącz podpory albo wypróbuj Grube zewnętrzne mosty i niższą prędkość mostów."
+
+# AI Translated
+msgid "This part starts in mid-air at %1% mm, with nothing printed under it."
+msgstr "Ta część zaczyna się w powietrzu na wysokości %1% mm i nic nie jest pod nią drukowane."
+
+# AI Translated
+msgid "Without support it is printed onto air: turn on support, or change the orientation."
+msgstr "Bez podpory jest drukowana w powietrzu: włącz podpory albo zmień orientację."
+
+# AI Translated
+msgid "Support is printed under it."
+msgstr "Pod spodem drukowana jest podpora."
+
+# AI Translated
+msgid "Support is on, but none is printed under it: check On build plate only, support blockers and the threshold angle."
+msgstr "Podpory są włączone, ale żadna nie jest drukowana pod spodem: sprawdź Tylko na stole, blokady podpór i kąt progowy."
+
+# AI Translated
+msgid "Print Risks"
+msgstr "Ryzyka wydruku"
+
+# AI Translated
+msgid "Show numbered markers on the Preview"
+msgstr "Pokaż numerowane znaczniki w Podglądzie"
+
+# AI Translated
+msgid "Forca checks each layer against the one below it: an overhang reaches farther than the support threshold angle allows (30° when it is 0), a bridge is longer than Max bridge length, a floating island has nothing under it. The list follows each new slice of the plate."
+msgstr "Forca porównuje każdą warstwę z warstwą pod nią: nawis wystaje dalej, niż pozwala kąt progowy podpory (30°, gdy wynosi 0), most jest dłuższy niż Maksymalna długość mostu, wisząca wyspa nie ma nic pod sobą. Lista podąża za każdym nowym cięciem płyty."
+
+# AI Translated
+msgid "Print risks are found for FFF prints only."
+msgstr "Ryzyka wydruku są wyszukiwane tylko dla wydruków FFF."
+
+# AI Translated
+msgid "The plate is still slicing. The list follows when it is done."
+msgstr "Płyta jest jeszcze cięta. Lista pojawi się po zakończeniu."
+
+# AI Translated
+msgid "Slice the plate to see its risks."
+msgstr "Potnij płytę, aby zobaczyć jej ryzyka."
+
+# AI Translated
+msgid "No risks found on this plate."
+msgstr "Na tej płycie nie znaleziono ryzyk."
+
+# AI Translated
+msgid "%1% risk found on this plate."
+msgid_plural "%1% risks found on this plate."
+msgstr[0] "Na tej płycie znaleziono %1% ryzyko."
+msgstr[1] "Na tej płycie znaleziono %1% ryzyka."
+msgstr[2] "Na tej płycie znaleziono %1% ryzyk."
+
+# AI Translated
+msgid "Risk"
+msgstr "Ryzyko"
+
+# AI Translated
+msgid "Select a risk, here or its marker on the Preview, to see what to try and to show its layer."
+msgstr "Wybierz ryzyko, tutaj lub jego znacznik w Podglądzie, aby zobaczyć, co wypróbować, i pokazać jego warstwę."
+
+# AI Translated
+msgid "Your journal: %1% print with this printer and filament was tagged %2%."
+msgid_plural "Your journal: %1% prints with this printer and filament were tagged %2%."
+msgstr[0] "Twój dziennik: %1% wydruk z tą drukarką i filamentem oznaczono jako %2%."
+msgstr[1] "Twój dziennik: %1% wydruki z tą drukarką i filamentem oznaczono jako %2%."
+msgstr[2] "Twój dziennik: %1% wydruków z tą drukarką i filamentem oznaczono jako %2%."
+
+# AI Translated
+msgid "Open the %1% playbook"
+msgstr "Otwórz poradnik %1%"
+
+# AI Translated
+msgid "Prints tagged %1% with this printer and filament"
+msgstr "Wydruki oznaczone jako %1% z tą drukarką i filamentem"
+
+# AI Translated
+msgid "The Snapmaker U1's camera only takes still pictures on its stock firmware, and Forca keeps it taking them while this tab is open. To see them here, add the camera to Fluidd once: in Fluidd, open Settings > Cameras, add a camera, set its service to Adaptive MJPEG and its snapshot URL to %1%, and save it.\n\nForca AI and Forca Academy take pictures from the camera without this setting."
+msgstr "Kamera Snapmaker U1 z fabrycznym firmware'em robi tylko zdjęcia, a Forca każe jej je robić, dopóki ta karta jest otwarta. Aby zobaczyć je tutaj, dodaj kamerę do Fluidd raz: w Fluidd otwórz Settings > Cameras, dodaj kamerę, ustaw jej usługę na Adaptive MJPEG, a adres URL zdjęcia na %1%, i zapisz ją.\n\nForca AI i Forca Academy robią zdjęcia kamerą bez tego ustawienia."
+
+# AI Translated
+msgid "Show the U1's camera"
+msgstr "Pokaż kamerę U1"
+
+# AI Translated
 msgid "Scarf joint seam"
 msgstr "Szew ukośny"
 
@@ -42959,615 +43785,6 @@ msgstr "Prędkości VFA do unikania (mm/s)"
 msgid "none"
 msgstr "brak"
 
-# AI Translated
-msgid "Forca AI"
-msgstr "Forca AI"
-
-# AI Translated
-msgid "The AI is sending this print to %s in %d s (print grant #%d)."
-msgstr "AI wyśle ten wydruk do %s za %d s (zezwolenie na druk #%d)."
-
-# AI Translated
-msgid "Within this grant the AI may start prints itself, with no click from you: Forca counts down 10 seconds (you can cancel) and sends the print - through its print dialog for a Bambu printer, by uploading and starting it for a Klipper or Flashforge printer. It only sends to an idle printer whose bed is clear, and only when there is nothing to ask you. A wrong print can still damage your printer or waste filament, and a printer running unattended is a fire risk: give only what you are comfortable with. The grant ends when it is used up, when time runs out, when you revoke it, choose Guarded, or restart Forca."
-msgstr "W ramach tego zezwolenia AI może sama uruchamiać wydruki, bez Twojego kliknięcia: Forca odlicza 10 sekund (możesz anulować) i wysyła wydruk, przez swoje okno drukowania w przypadku drukarki Bambu, a przez przesłanie i uruchomienie w przypadku drukarki Klipper lub Flashforge. Wysyła tylko do bezczynnej drukarki z wolnym stołem i tylko wtedy, gdy nie ma o co Cię pytać. Błędny wydruk nadal może uszkodzić drukarkę lub zmarnować filament, a drukarka pracująca bez nadzoru stwarza ryzyko pożaru: daj tylko tyle, ile Ci odpowiada. Zezwolenie kończy się, gdy zostanie wykorzystane, gdy minie czas, gdy je cofniesz, wybierzesz Guarded lub uruchomisz Forca ponownie."
-
-# AI Translated
-msgid "Print Risks found %1% place on this plate that may fail, with no support under it. View > Print Risks shows where and what to try."
-msgid_plural "Print Risks found %1% places on this plate that may fail, with no support under them. View > Print Risks shows where and what to try."
-msgstr[0] "Ryzyka wydruku znalazły na tej płycie %1% miejsce, które może się nie udać, bez podpory pod spodem. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
-msgstr[1] "Ryzyka wydruku znalazły na tej płycie %1% miejsca, które mogą się nie udać, bez podpory pod spodem. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
-msgstr[2] "Ryzyka wydruku znalazły na tej płycie %1% miejsc, które mogą się nie udać, bez podpory pod spodem. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
-
-# AI Translated
-msgid "Pause view"
-msgstr "Wstrzymaj podgląd"
-
-# AI Translated
-msgid "Show live view"
-msgstr "Pokaż podgląd na żywo"
-
-# AI Translated
-msgid "The live view is paused."
-msgstr "Podgląd na żywo jest wstrzymany."
-
-# AI Translated
-msgid "The camera does not answer. It shows one viewer at a time: close its view in Flashforge's app or another slicer, then select Retry. A camera set up in Flashforge's app streams on port 8080."
-msgstr "Kamera nie odpowiada. Pokazuje obraz tylko jednemu widzowi naraz: zamknij jej podgląd w aplikacji Flashforge lub w innym slicerze, a następnie wybierz Ponów. Kamera skonfigurowana w aplikacji Flashforge nadaje na porcie 8080."
-
-# AI Translated
-msgid "Overhang"
-msgstr "Nawis"
-
-# AI Translated
-msgid "Long bridge"
-msgstr "Długi most"
-
-# AI Translated
-msgid "Floating island"
-msgstr "Wisząca wyspa"
-
-# AI Translated
-msgid "%1% mm"
-msgstr "%1% mm"
-
-# AI Translated
-msgid "%1% to %2% mm"
-msgstr "od %1% do %2% mm"
-
-# AI Translated
-msgid "reaches %1% mm"
-msgstr "wystaje %1% mm"
-
-# AI Translated
-msgid "%1% mm span"
-msgstr "rozpiętość %1% mm"
-
-# AI Translated
-msgid "%1% mm² area"
-msgstr "pole %1% mm²"
-
-# AI Translated
-msgid "This overhang reaches %1% mm past the layer below, farther than the support threshold angle (%2%°) allows without support. It may curl up or droop."
-msgstr "Ten nawis wystaje %1% mm poza warstwę pod nim, dalej, niż bez podpory pozwala kąt progowy podpory (%2%°). Może się podwinąć lub opaść."
-
-# AI Translated
-msgid "Turn on support, or turn the model so this side faces the bed."
-msgstr "Włącz podpory albo obróć model tak, aby ta strona była skierowana do stołu."
-
-# AI Translated
-msgid "This bridge spans about %1% mm, more than Max bridge length (%2% mm). Long bridges sag."
-msgstr "Ten most ma rozpiętość około %1% mm, więcej niż Maksymalna długość mostu (%2% mm). Długie mosty się uginają."
-
-# AI Translated
-msgid "Turn on support, or try Thick external bridges and a lower bridge speed."
-msgstr "Włącz podpory albo wypróbuj Grube zewnętrzne mosty i niższą prędkość mostów."
-
-# AI Translated
-msgid "This part starts in mid-air at %1% mm, with nothing printed under it."
-msgstr "Ta część zaczyna się w powietrzu na wysokości %1% mm i nic nie jest pod nią drukowane."
-
-# AI Translated
-msgid "Without support it is printed onto air: turn on support, or change the orientation."
-msgstr "Bez podpory jest drukowana w powietrzu: włącz podpory albo zmień orientację."
-
-# AI Translated
-msgid "Support is printed under it."
-msgstr "Pod spodem drukowana jest podpora."
-
-# AI Translated
-msgid "Support is on, but none is printed under it: check On build plate only, support blockers and the threshold angle."
-msgstr "Podpory są włączone, ale żadna nie jest drukowana pod spodem: sprawdź Tylko na stole, blokady podpór i kąt progowy."
-
-# AI Translated
-msgid "Print Risks"
-msgstr "Ryzyka wydruku"
-
-# AI Translated
-msgid "Show numbered markers on the Preview"
-msgstr "Pokaż numerowane znaczniki w Podglądzie"
-
-# AI Translated
-msgid "Forca checks each layer against the one below it: an overhang reaches farther than the support threshold angle allows (30° when it is 0), a bridge is longer than Max bridge length, a floating island has nothing under it. The list follows each new slice of the plate."
-msgstr "Forca porównuje każdą warstwę z warstwą pod nią: nawis wystaje dalej, niż pozwala kąt progowy podpory (30°, gdy wynosi 0), most jest dłuższy niż Maksymalna długość mostu, wisząca wyspa nie ma nic pod sobą. Lista podąża za każdym nowym cięciem płyty."
-
-# AI Translated
-msgid "Print risks are found for FFF prints only."
-msgstr "Ryzyka wydruku są wyszukiwane tylko dla wydruków FFF."
-
-# AI Translated
-msgid "The plate is still slicing. The list follows when it is done."
-msgstr "Płyta jest jeszcze cięta. Lista pojawi się po zakończeniu."
-
-# AI Translated
-msgid "Slice the plate to see its risks."
-msgstr "Potnij płytę, aby zobaczyć jej ryzyka."
-
-# AI Translated
-msgid "No risks found on this plate."
-msgstr "Na tej płycie nie znaleziono ryzyk."
-
-# AI Translated
-msgid "%1% risk found on this plate."
-msgid_plural "%1% risks found on this plate."
-msgstr[0] "Na tej płycie znaleziono %1% ryzyko."
-msgstr[1] "Na tej płycie znaleziono %1% ryzyka."
-msgstr[2] "Na tej płycie znaleziono %1% ryzyk."
-
-# AI Translated
-msgid "Risk"
-msgstr "Ryzyko"
-
-# AI Translated
-msgid "Select a risk, here or its marker on the Preview, to see what to try and to show its layer."
-msgstr "Wybierz ryzyko, tutaj lub jego znacznik w Podglądzie, aby zobaczyć, co wypróbować, i pokazać jego warstwę."
-
-# AI Translated
-msgid "Your journal: %1% print with this printer and filament was tagged %2%."
-msgid_plural "Your journal: %1% prints with this printer and filament were tagged %2%."
-msgstr[0] "Twój dziennik: %1% wydruk z tą drukarką i filamentem oznaczono jako %2%."
-msgstr[1] "Twój dziennik: %1% wydruki z tą drukarką i filamentem oznaczono jako %2%."
-msgstr[2] "Twój dziennik: %1% wydruków z tą drukarką i filamentem oznaczono jako %2%."
-
-# AI Translated
-msgid "Open the %1% playbook"
-msgstr "Otwórz poradnik %1%"
-
-# AI Translated
-msgid "Prints tagged %1% with this printer and filament"
-msgstr "Wydruki oznaczone jako %1% z tą drukarką i filamentem"
-
-# AI Translated
-msgid "The Snapmaker U1's camera only takes still pictures on its stock firmware, and Forca keeps it taking them while this tab is open. To see them here, add the camera to Fluidd once: in Fluidd, open Settings > Cameras, add a camera, set its service to Adaptive MJPEG and its snapshot URL to %1%, and save it.\n\nForca AI and Forca Academy take pictures from the camera without this setting."
-msgstr "Kamera Snapmaker U1 z fabrycznym firmware'em robi tylko zdjęcia, a Forca każe jej je robić, dopóki ta karta jest otwarta. Aby zobaczyć je tutaj, dodaj kamerę do Fluidd raz: w Fluidd otwórz Settings > Cameras, dodaj kamerę, ustaw jej usługę na Adaptive MJPEG, a adres URL zdjęcia na %1%, i zapisz ją.\n\nForca AI i Forca Academy robią zdjęcia kamerą bez tego ustawienia."
-
-# AI Translated
-msgid "Show the U1's camera"
-msgstr "Pokaż kamerę U1"
-
-# AI Translated
-msgid "Nonplanar ironing was not used. It needs the printhead outline in the printer settings and a single object on the plate, without supports, a prime tower, a draft shield or a skirt taller than one layer."
-msgstr "Nieplanarne prasowanie nie zostało użyte. Wymaga obrysu głowicy w ustawieniach drukarki i jednego obiektu na płycie, bez podpór, wieży czyszczącej, osłony przeciwprzeciągowej i skirtu wyższego niż jedna warstwa."
-
-# AI Translated
-msgid "Part of the model is steeper than the printhead can follow, which is about %1%°. Nonplanar ironing was not used there."
-msgstr "Część modelu jest bardziej stroma, niż głowica może podążać, czyli około %1%°. Tam nieplanarne prasowanie nie zostało użyte."
-
-# AI Translated
-msgid "Nonplanar top surface was not used. It needs the printhead outline in the printer settings and a single object on the plate, without supports, a prime tower, a draft shield or a skirt taller than one layer."
-msgstr "Nieplanarna górna powierzchnia nie została użyta. Wymaga obrysu głowicy w ustawieniach drukarki i jednego obiektu na płycie, bez podpór, wieży czyszczącej, osłony przeciwprzeciągowej i skirtu wyższego niż jedna warstwa."
-
-# AI Translated
-msgid "Part of the model is steeper than the printhead can follow, which is about %1%°. Nonplanar top surface was not used there."
-msgstr "Część modelu jest bardziej stroma, niż głowica może podążać, czyli około %1%°. Tam nieplanarna górna powierzchnia nie została użyta."
-
-# AI Translated
-msgid "Nozzle tip diameter"
-msgstr "Średnica końcówki dyszy"
-
-# AI Translated
-msgid "Diameter of the flat at the very tip of the nozzle. Used to keep the printhead clear of the print in nonplanar printing."
-msgstr "Średnica płaskiej części na samym końcu dyszy. Służy do utrzymania głowicy z dala od wydruku przy druku nieplanarnym."
-
-# AI Translated
-msgid "Nozzle cone diameter"
-msgstr "Średnica stożka dyszy"
-
-# AI Translated
-msgid "Diameter of the nozzle where its cone ends: the top of the cone, or the lower edge of the silicone sock. 0 means the printhead's outline is not known, and nonplanar printing is not available."
-msgstr "Średnica dyszy w miejscu, gdzie kończy się jej stożek: na górze stożka lub na dolnej krawędzi silikonowej skarpety. 0 oznacza, że obrys głowicy nie jest znany i druk nieplanarny jest niedostępny."
-
-# AI Translated
-msgid "Nozzle cone height"
-msgstr "Wysokość stożka dyszy"
-
-# AI Translated
-msgid "Height above the nozzle tip at which the nozzle cone diameter is measured."
-msgstr "Wysokość nad końcówką dyszy, na której mierzona jest średnica stożka dyszy."
-
-# AI Translated
-msgid "Distance to printhead body"
-msgstr "Odległość do korpusu głowicy"
-
-# AI Translated
-msgid "Distance from the centre of the nozzle to the nearest part of the printhead that hangs low beside it: a fan duct, the shroud or the heater block. 0 means nothing hangs lower than the top of the nozzle cone."
-msgstr "Odległość od środka dyszy do najbliższej części głowicy, która wisi nisko obok niej: kanału wentylatora, osłony lub bloku grzejnego. 0 oznacza, że nic nie wisi niżej niż górna krawędź stożka dyszy."
-
-# AI Translated
-msgid "Printhead body height"
-msgstr "Wysokość korpusu głowicy"
-
-# AI Translated
-msgid "Height above the nozzle tip of the lowest part of the printhead beside the nozzle."
-msgstr "Wysokość nad końcówką dyszy najniższej części głowicy obok dyszy."
-
-# AI Translated
-msgid "Printhead clearance margin"
-msgstr "Margines prześwitu głowicy"
-
-# AI Translated
-msgid "Distance kept between the printhead and the print in nonplanar printing, on top of the outline above. It covers what the outline does not: measuring error and the corners of the layers."
-msgstr "Odległość utrzymywana między głowicą a wydrukiem przy druku nieplanarnym, dodatkowo do powyższego obrysu. Pokrywa to, czego obrys nie obejmuje: błąd pomiaru i narożniki warstw."
-
-# AI Translated
-msgid "Nonplanar ironing"
-msgstr "Nieplanarne prasowanie"
-
-# AI Translated
-msgid "Iron a gentle slope in one pass that follows the model's surface across its layers, instead of ironing the step of each layer flat. The nozzle moves down beside material that is already printed, so this needs the printhead outline in the printer settings, and it is only used where that outline shows the printhead stays clear. Needs a single object on the plate, without supports or a prime tower."
-msgstr "Prasuje łagodne zbocze jednym przejściem, które podąża za powierzchnią modelu przez jego warstwy, zamiast prasować płasko stopień każdej warstwy. Dysza schodzi w dół obok już wydrukowanego materiału, więc wymaga to obrysu głowicy w ustawieniach drukarki i jest używane tylko tam, gdzie obrys pokazuje, że głowica pozostaje wolna. Wymaga jednego obiektu na płycie, bez podpór i wieży czyszczącej."
-
-# AI Translated
-msgid "Nonplanar top surface"
-msgstr "Nieplanarna górna powierzchnia"
-
-# AI Translated
-msgid "Print the top surface of a gentle slope as one skin that follows the model's surface, instead of the steps of its layers. The layers under it end one layer lower, and the skin is printed over them when the slope's last layer is done. The nozzle moves down beside material that is already printed, so this needs the printhead outline in the printer settings, and it is only used where that outline shows the printhead stays clear. Needs a single object on the plate, without supports or a prime tower. Experimental."
-msgstr "Drukuje górną powierzchnię łagodnego zbocza jako jedną skórę, która podąża za powierzchnią modelu, zamiast stopni jego warstw. Warstwy pod nią kończą się o jedną warstwę niżej, a skóra jest drukowana na nich, gdy skończy się ostatnia warstwa zbocza. Dysza schodzi w dół obok już wydrukowanego materiału, więc wymaga to obrysu głowicy w ustawieniach drukarki i jest używane tylko tam, gdzie obrys pokazuje, że głowica pozostaje wolna. Wymaga jednego obiektu na płycie, bez podpór i wieży czyszczącej. Eksperymentalne."
-
-# AI Translated
-msgid "Other app (MCP, local program)"
-msgstr "Inna aplikacja (MCP, program lokalny)"
-
-# AI Translated
-msgid "Models the AI may pick at random:"
-msgstr "Modele, które AI może losowo wybrać:"
-
-# AI Translated
-msgid "Forca's built-in test models"
-msgstr "Wbudowane modele testowe Forca"
-
-# AI Translated
-msgid "Choose folder..."
-msgstr "Wybierz folder..."
-
-# AI Translated
-msgid "Use built-in"
-msgstr "Użyj wbudowanych"
-
-# AI Translated
-msgid "Choose a folder of models the AI may pick from"
-msgstr "Wybierz folder modeli, z którego AI może wybierać"
-
-# AI Translated
-msgid "Install NumPy"
-msgstr "Zainstaluj NumPy"
-
-# AI Translated
-msgid "Downloads NumPy from the internet (pypi.org) into Forca's Python, for the scripts the AI runs at the Advanced level and for plugins."
-msgstr "Pobiera NumPy z internetu (pypi.org) do Pythona Forca, dla skryptów uruchamianych przez AI na poziomie Zaawansowany i dla wtyczek."
-
-# AI Translated
-msgid "Forca will download NumPy from the internet (pypi.org) and add it to Forca's Python, where the AI's scripts and your plugins can use it. Continue?"
-msgstr "Forca pobierze NumPy z internetu (pypi.org) i doda go do Pythona Forca, gdzie będą mogły z niego korzystać skrypty AI i Twoje wtyczki. Kontynuować?"
-
-# AI Translated
-msgid "NumPy could not be installed:\n%1%"
-msgstr "Nie udało się zainstalować NumPy:\n%1%"
-
-# AI Translated
-msgid "NumPy for the AI's Python scripts: installing..."
-msgstr "NumPy dla skryptów Python AI: instalowanie..."
-
-# AI Translated
-msgid "NumPy for the AI's Python scripts: installed"
-msgstr "NumPy dla skryptów Python AI: zainstalowano"
-
-# AI Translated
-msgid "NumPy for the AI's Python scripts: not installed"
-msgstr "NumPy dla skryptów Python AI: nie zainstalowano"
-
-# AI Translated
-msgid "For an app that only starts local MCP servers (a \"command\", not an address): Forca's forca-mcp program passes its messages to Forca AI, with no Node.js needed. Add the \"forca\" entry below to the app's \"mcpServers\" settings. It finds the key by itself, so a new key needs no change here."
-msgstr "Dla aplikacji, która uruchamia tylko lokalne serwery MCP (\"command\", nie adres): program forca-mcp Forca przekazuje jej wiadomości do Forca AI, bez potrzeby Node.js. Dodaj poniższy wpis \"forca\" do ustawień \"mcpServers\" aplikacji. Sam znajduje klucz, więc nowy klucz nie wymaga tu żadnej zmiany."
-
-# AI Translated
-msgid "Print Risks found %1% place on this plate that may fail. View > Print Risks shows where and what to try."
-msgid_plural "Print Risks found %1% places on this plate that may fail. View > Print Risks shows where and what to try."
-msgstr[0] "Ryzyka wydruku znalazły na tej płycie %1% miejsce, które może się nie udać. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
-msgstr[1] "Ryzyka wydruku znalazły na tej płycie %1% miejsca, które mogą się nie udać. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
-msgstr[2] "Ryzyka wydruku znalazły na tej płycie %1% miejsc, które mogą się nie udać. Widok > Ryzyka wydruku pokazuje gdzie i co wypróbować."
-
-# AI Translated
-msgid "Plate report: no warnings."
-msgstr "Raport płyty: brak ostrzeżeń."
-
-# AI Translated
-msgid "Plate report: %1% warning."
-msgid_plural "Plate report: %1% warnings."
-msgstr[0] "Raport płyty: %1% ostrzeżenie."
-msgstr[1] "Raport płyty: %1% ostrzeżenia."
-msgstr[2] "Raport płyty: %1% ostrzeżeń."
-
-# AI Translated
-msgid "Open the plate report"
-msgstr "Otwórz raport płyty"
-
-# AI Translated
-msgid "Part of the plate is outside the printable area. Move the objects onto the bed."
-msgstr "Część płyty jest poza obszarem drukowania. Przesuń obiekty na stół."
-
-# AI Translated
-msgid "The objects are %1% mm tall, taller than the printable height (%2% mm)."
-msgstr "Obiekty mają %1% mm wysokości, więcej niż wysokość drukowania (%2% mm)."
-
-# AI Translated
-msgid "The objects are %1% mm tall, close to the printable height (%2% mm)."
-msgstr "Obiekty mają %1% mm wysokości, blisko wysokości drukowania (%2% mm)."
-
-# AI Translated
-msgid "An object is %1% mm from the edge of the bed, where the first layer sticks least on many printers."
-msgstr "Obiekt jest %1% mm od krawędzi stołu, gdzie na wielu drukarkach pierwsza warstwa trzyma się najsłabiej."
-
-# AI Translated
-msgid "Layer height %1% mm is above %2% mm, the most a %3% mm nozzle prints well: layers may not stick to each other."
-msgstr "Wysokość warstwy %1% mm przekracza %2% mm, najwięcej, ile dysza %3% mm dobrze drukuje: warstwy mogą się ze sobą nie łączyć."
-
-# AI Translated
-msgid "First layer height %1% mm is above %2% mm, the most a %3% mm nozzle prints well: it may not stick to the bed."
-msgstr "Wysokość pierwszej warstwy %1% mm przekracza %2% mm, najwięcej, ile dysza %3% mm dobrze drukuje: może nie przylgnąć do stołu."
-
-# AI Translated
-msgid "%1%: nozzle temperature %2% °C is outside the filament's recommended %3% to %4% °C."
-msgstr "%1%: temperatura dyszy %2% °C jest poza zalecanym zakresem filamentu od %3% do %4% °C."
-
-# AI Translated
-msgid "The filaments' nozzle temperatures are %1% °C apart. Check that they can print together."
-msgstr "Temperatury dyszy filamentów różnią się o %1% °C. Sprawdź, czy można je drukować razem."
-
-# AI Translated
-msgid "The filaments' bed temperatures on this plate are %1% °C apart; the bed can only be at one of them."
-msgstr "Temperatury stołu filamentów na tej płycie różnią się o %1% °C; stół może mieć tylko jedną z nich."
-
-# AI Translated
-msgid "%1% risk found"
-msgid_plural "%1% risks found"
-msgstr[0] "Znaleziono %1% ryzyko"
-msgstr[1] "Znaleziono %1% ryzyka"
-msgstr[2] "Znaleziono %1% ryzyk"
-
-# AI Translated
-msgid "Thin and tall"
-msgstr "Cienkie i wysokie"
-
-# AI Translated
-msgid "Small footprint"
-msgstr "Mała powierzchnia styku"
-
-# AI Translated
-msgid "Short layers"
-msgstr "Krótkie warstwy"
-
-# AI Translated
-msgid "%1% not taken care of."
-msgid_plural "%1% not taken care of."
-msgstr[0] "%1% nierozwiązane."
-msgstr[1] "%1% nierozwiązane."
-msgstr[2] "%1% nierozwiązanych."
-
-# AI Translated
-msgid "Plate report"
-msgstr "Raport płyty"
-
-# AI Translated
-msgid "Copy as text"
-msgstr "Kopiuj jako tekst"
-
-# AI Translated
-msgid "The plate report is for FFF prints only."
-msgstr "Raport płyty jest tylko dla wydruków FFF."
-
-# AI Translated
-msgid "Plate %1%"
-msgstr "Płyta %1%"
-
-# AI Translated
-msgid "This plate is empty."
-msgstr "Ta płyta jest pusta."
-
-# AI Translated
-msgid "Checks"
-msgstr "Kontrole"
-
-# AI Translated
-msgid "Nothing to point out."
-msgstr "Nic do zgłoszenia."
-
-# AI Translated
-msgid "Nothing to point out. Slice the plate to add the slicer's own checks."
-msgstr "Nic do zgłoszenia. Potnij płytę, aby dodać własne kontrole slicera."
-
-# AI Translated
-msgid "Slice the plate to check it for risks."
-msgstr "Potnij płytę, aby sprawdzić ryzyka."
-
-# AI Translated
-msgid "The Print Risks button shows where and what to try."
-msgstr "Przycisk Ryzyka wydruku pokazuje gdzie i co wypróbować."
-
-# AI Translated
-msgid "Slice the plate to see its print time and weight."
-msgstr "Potnij płytę, aby zobaczyć czas druku i wagę."
-
-# AI Translated
-msgid "Print time:"
-msgstr "Czas druku:"
-
-# AI Translated
-msgid "Filament:"
-msgstr "Filament:"
-
-# AI Translated
-msgid "%1% g, %2% m"
-msgstr "%1% g, %2% m"
-
-# AI Translated
-msgid "Cost:"
-msgstr "Koszt:"
-
-# AI Translated
-msgid "Layers:"
-msgstr "Warstwy:"
-
-# AI Translated
-msgid "Filament changes:"
-msgstr "Zmiany filamentu:"
-
-# AI Translated
-msgid "%1% x %2% x %3% mm"
-msgstr "%1% x %2% x %3% mm"
-
-# AI Translated
-msgid "Position:"
-msgstr "Pozycja:"
-
-# AI Translated
-msgid "centre at X %1%, Y %2% (bed centre X %3%, Y %4%)"
-msgstr "środek w X %1%, Y %2% (środek stołu X %3%, Y %4%)"
-
-# AI Translated
-msgid "Bed:"
-msgstr "Stół:"
-
-# AI Translated
-msgid "%1% x %2% mm"
-msgstr "%1% x %2% mm"
-
-# AI Translated
-msgid "Objects:"
-msgstr "Obiekty:"
-
-# AI Translated
-msgid "The project has %1% plate; this report covers one."
-msgid_plural "The project has %1% plates; this report covers one."
-msgstr[0] "Projekt ma %1% płytę; ten raport obejmuje jedną."
-msgstr[1] "Projekt ma %1% płyty; ten raport obejmuje jedną."
-msgstr[2] "Projekt ma %1% płyt; ten raport obejmuje jedną."
-
-# AI Translated
-msgid "Process:"
-msgstr "Proces:"
-
-# AI Translated
-msgid "Filament %1%: %2%"
-msgstr "Filament %1%: %2%"
-
-# AI Translated
-msgid "Changed and not saved"
-msgstr "Zmienione i niezapisane"
-
-# AI Translated
-msgid "None. The presets are as saved."
-msgstr "Brak. Ustawienia są takie, jak zapisano."
-
-# AI Translated
-msgid "%1% mm wide"
-msgstr "%1% mm szerokości"
-
-# AI Translated
-msgid "%1% mm² on the plate"
-msgstr "%1% mm² na płycie"
-
-# AI Translated
-msgid "%1% s per layer"
-msgstr "%1% s na warstwę"
-
-# AI Translated
-msgid "Brim or raft"
-msgstr "Brim lub tratwa"
-
-# AI Translated
-msgid "This part is about %1% mm wide and stands %2% mm tall. The nozzle can make it wobble or knock it off. Print it slower, print several copies together, add a brim, or add a support wall beside it."
-msgstr "Ta część ma około %1% mm szerokości i %2% mm wysokości. Dysza może ją rozkołysać lub przewrócić. Drukuj wolniej, drukuj kilka kopii razem, dodaj brim albo ściankę podporową obok."
-
-# AI Translated
-msgid "Only %1% mm² of this %2% mm tall object touches the plate. It may come loose or tip over."
-msgstr "Tylko %1% mm² tego obiektu o wysokości %2% mm dotyka płyty. Może się oderwać lub przewrócić."
-
-# AI Translated
-msgid "A brim or raft holds it down."
-msgstr "Brim lub tratwa je przytrzymuje."
-
-# AI Translated
-msgid "Add a brim (Others > Brim type), or turn the model so a larger side faces the bed."
-msgstr "Dodaj brim (Inne > Rodzaj brimu) albo obróć model tak, aby większa strona była skierowana do stołu."
-
-# AI Translated
-msgid "These layers print in as little as %1% s, less than the filament's layer time (%2% s), so they may not cool and can sag or curl. Print a second copy beside it, or lower the minimum speed for cooling."
-msgstr "Te warstwy drukują się nawet w %1% s, krócej niż czas warstwy filamentu (%2% s), więc mogą nie ostygnąć i opaść lub się zawinąć. Wydrukuj obok drugą kopię albo obniż minimalną prędkość dla chłodzenia."
-
-# AI Translated
-msgid "The whole plate at a glance: checks, print time and weight, size and position, key settings and unsaved changes."
-msgstr "Cała płyta w skrócie: kontrole, czas druku i waga, rozmiar i pozycja, kluczowe ustawienia i niezapisane zmiany."
-
-# AI Translated
-msgid "Whole plate"
-msgstr "Cała płyta"
-
-# AI Translated
-msgid "List where the sliced plate may fail: overhangs, long bridges, parts that start in mid-air, thin tall parts, small footprints and layers too short to cool."
-msgstr "Wypisuje, gdzie pocięta płyta może zawieść: nawisy, długie mosty, części zaczynające się w powietrzu, cienkie wysokie części, małe powierzchnie styku i warstwy zbyt krótkie, by ostygnąć."
-
-# AI Translated
-msgid "Plate Report"
-msgstr "Raport płyty"
-
-# AI Translated
-msgid "The current plate at a glance: checks, print time and weight, size and position, key settings and unsaved changes."
-msgstr "Bieżąca płyta w skrócie: kontrole, czas druku i waga, rozmiar i pozycja, kluczowe ustawienia i niezapisane zmiany."
-
-# AI Translated
-msgid "Tick this to make the \"Open in OrcaSlicer\" buttons on model websites open the model in Forca."
-msgstr "Zaznacz, aby przyciski \"Open in OrcaSlicer\" na stronach z modelami otwierały model w Forca."
-
-# AI Translated
-msgid "Printhead outline"
-msgstr "Obrys głowicy"
-
-# AI Translated
-msgid "Add Pause at Color Change"
-msgstr "Dodaj pauzę przy zmianie koloru"
-
-# AI Translated
-msgid "Remove the pause before this color change."
-msgstr "Usuwa pauzę przed tą zmianą koloru."
-
-# AI Translated
-msgid "Pause just before the last color change up to here on this layer. The filament change and its purge run after you resume."
-msgstr "Wstrzymuje tuż przed ostatnią zmianą koloru do tego miejsca na tej warstwie. Zmiana filamentu i jego czyszczenie nastąpią po wznowieniu."
-
-# AI Translated
-msgid "Move the slider to or past a color change on this layer to pause before it."
-msgstr "Przesuń suwak do zmiany koloru na tej warstwie lub za nią, aby wstrzymać przed nią."
-
-# AI Translated
-msgid "The pause in the middle of the layer at %1% mm was left out: that layer no longer changes to filament %2% there. Move the bottom slider to a color change on that layer and add the pause again."
-msgstr "Pominięto pauzę w środku warstwy na %1% mm: ta warstwa nie zmienia już tam filamentu na %2%. Przesuń dolny suwak do zmiany koloru na tej warstwie i dodaj pauzę ponownie."
-
-# AI Translated
-msgid "Pause in the middle of this layer, before the change to filament %1%"
-msgstr "Pauza w środku tej warstwy, przed zmianą na filament %1%"
-
-# AI Translated
-msgid "Pause in the middle of this layer, before change %1% to filament %2%"
-msgstr "Pauza w środku tej warstwy, przed %1%. zmianą na filament %2%"
-
-# AI Translated
-msgid "Delete Pause Before Change to Filament %1%"
-msgstr "Usuń pauzę przed zmianą na filament %1%"
-
-# AI Translated
-msgid "Delete Pause Before Change %1% to Filament %2%"
-msgstr "Usuń pauzę przed %1%. zmianą na filament %2%"
-
-# AI Translated
-msgid "Remove this pause in the middle of the layer. The color change stays."
-msgstr "Usuwa tę pauzę w środku warstwy. Zmiana koloru pozostaje."
-
-# AI Translated
-msgid "Mid-layer"
-msgstr "Środek warstwy"
-
-# AI Translated
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Pokaż opcje przy importowaniu pliku STEP"
 

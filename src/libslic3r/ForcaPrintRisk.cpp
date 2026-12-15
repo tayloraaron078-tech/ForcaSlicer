@@ -30,12 +30,19 @@ constexpr double CONTINUE_GAP = 1.;
 
 double area_mm2(const ExPolygon& e) { return e.area() * SCALING_FACTOR * SCALING_FACTOR; }
 
-// The narrowest width of a part: the short side of its smallest rotated bounding box, mm.
-double width_mm(const ExPolygon& e)
+// The short side of the smallest rotated box around a convex hull, mm. MinAreaBoundigBox is given Slic3r's hull as
+// pcConvex: libnest2d's own hull comes back empty for a contour of three points, and MinAreaBoundigBox then reads
+// the first point of that empty polygon.
+double hull_width_mm(const Polygon& hull)
 {
-    const MinAreaBoundigBox b(e);
+    if (hull.size() < 3)
+        return 0.;
+    const MinAreaBoundigBox b(hull, MinAreaBoundigBox::pcConvex);
     return unscaled(double(std::min(b.width(), b.height())));
 }
+
+// The narrowest width of a part: the short side of its smallest rotated bounding box, mm.
+double width_mm(const ExPolygon& e) { return hull_width_mm(Geometry::convex_hull(e.contour.points)); }
 
 BoundingBoxf box_mm(const ExPolygon& e)
 {
@@ -207,10 +214,8 @@ std::vector<PrintRisk> forca_print_risks(const PrintObject& object)
             largest = std::max(largest, a);
         }
         double base_wide = 0;
-        if (!base.lslices.empty()) {
-            const MinAreaBoundigBox b(Geometry::convex_hull(to_polygons(base.lslices)), MinAreaBoundigBox::pcConvex);
-            base_wide = unscaled(double(std::min(b.width(), b.height())));
-        }
+        if (!base.lslices.empty())
+            base_wide = hull_width_mm(Geometry::convex_hull(to_polygons(base.lslices)));
         if (height >= FORCA_FOOTPRINT_MIN_H && base_area > 0 &&
             (base_area < FORCA_FOOTPRINT_RATIO * largest || height > FORCA_TIP_RATIO * base_wide)) {
             PrintRisk r;

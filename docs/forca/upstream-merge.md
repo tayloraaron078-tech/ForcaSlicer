@@ -5,7 +5,7 @@ This is the step-by-step procedure for merging newer OrcaSlicer into Forca. Do i
 ## Ground rules
 
 - **`upstream` (OrcaSlicer) is pull-only** — never push to it. `origin` is Forca's own repo. Every `push` needs the maintainer's explicit approval.
-- Forca's base is the `2.5.0-dev` line: originally pinned at `c0c2cc5068`, merged up to `8c03985818` on 2026-09-26, `78f74a6276` on 2026-10-06, `008ee792f6` (the base of upstream's `release/v2.5.0`) on 2026-10-14, upstream `main` `a26501c0ed` on 2026-10-24, `baff031626` on 2026-10-25, `7ac46c9a61` on 2026-10-31, `c01ac8ff44` and then `d8807e03db` (the 2.6.0-dev line) on 2026-11-07, `b4a9565dee` on 2026-11-15, `0a2cdfc1a3` on 2026-11-22. **Merge forward only** — a newer dev commit, or the `2.5.0` stable tag once it exists. Do not merge an *older* stable release (it would be a downgrade).
+- Forca's base is the `2.5.0-dev` line: originally pinned at `c0c2cc5068`, merged up to `8c03985818` on 2026-09-26, `78f74a6276` on 2026-10-06, `008ee792f6` (the base of upstream's `release/v2.5.0`) on 2026-10-14, upstream `main` `a26501c0ed` on 2026-10-24, `baff031626` on 2026-10-25, `7ac46c9a61` on 2026-10-31, `c01ac8ff44` and then `d8807e03db` (the 2.6.0-dev line) on 2026-11-07, `b4a9565dee` on 2026-11-15, `0a2cdfc1a3` on 2026-11-22, `4ef8f91024` on 2026-12-14. **Merge forward only** — a newer dev commit, or the `2.5.0` stable tag once it exists. Do not merge an *older* stable release (it would be a downgrade).
 - Never merge directly on `Multi_Interface`. Always use a throwaway merge branch so you can abort cleanly.
 - Builds are run locally by the maintainer; the exact build/run/log commands are in [§7](#7-rebuild-full) and [§8](#8-validate).
 
@@ -290,6 +290,42 @@ Forca's divergence falls into a few buckets. Resolve each the same way every tim
   `.stale-20261122` and OCCT rebuilt from the cached archive.
 - Upstream's new cloud-plugin update tests (`test_plugin_update.cpp`) download through Orca Cloud or check its token
   store, so five of them skip with `FORCA_SKIP_IF_ORCA_CLOUD_OFF()`.
+
+### Notes from the 2026-12-14 merge (`main` `4ef8f91024`)
+
+- `Ops::Prompts {Ask, Skip}` (`Operations/Outcome.hpp`) replaced the `bool skip_confirm` of `new_project` and every
+  `calib_*`. The Calibration Wizard and printer track convert with `forca_prompts(skip_confirm)`
+  (`ForcaCalibrationWizard.hpp`); `ForcaExperimentDialog` passes `Ops::Prompts::Ask`.
+- Preferences is table-driven (`Operations/PreferenceOps.cpp`). Forca's rows hang off `add_rows_after` in
+  `Preferences.cpp`: OpenSCAD after `import_names_cleanup_show_dialog`, the `orcaslicer://` opt-in after
+  `associate_step`, OBN after `SETTING_NETWORK_PLUGIN_VERSION`; Academy and Reset Forca data close their tab. The Orca
+  Cloud rows are hidden by `.shown = orca_cloud_on` in the table, and `check_identity.ps1` looks for that there.
+- Toolbar layout (`ToolbarLayout.cpp`) keeps the gizmo ids in `EType` order: `support_interface_regions` is last in
+  `gizmo_ids_in_etype_order()`, matching `SupportInterfaceRegions` last in the enum, and has a name in
+  `ToolbarCustomizeDialog.cpp`. Without the id the tool is missing from the bar (and the assert in
+  `GLGizmosManager` fires in Debug). `test_toolbar_layout.cpp` counts it.
+- `MainFrame::import_configs()` is upstream's reusable import; Forca's `import_config_files()` does its bundle and
+  review work around it.
+- Upload queue: `PrintHostJobQueue::enqueue` posts `append_job(host, path, size, starts_print)`; Forca's Academy
+  record (`forca_academy_hold_upload`) is taken there when the job starts or queues a print.
+- `OptionsGroup::index_in_search` replaced Forca's `skip_settings_index`.
+- `PrintObjectSlice`: `xy_hole_compensation_percent` follows upstream's `drop_xy_compensation` (now also for
+  fuzzy-skin painted objects) and counts in `has_xy_compensation`.
+- `PrintApply`: Forca's regional interface filaments sit inside the `has_support_material` block upstream moved next
+  to `append_painted_everywhere_extruders`.
+- Moonraker: upstream merged the Happy Hare fallback (#14798, `MoonrakerFilamentSources.hpp`) and reports the address
+  with its port (`get_host_header_value(base_url)`), so Forca's `moonraker_device_address()` is no longer called by
+  the agent (issue #3's fix is upstream's now).
+- `test_cooling.cpp`: Forca's toolchanger fan test accepts a third fan command at a layer's end (the next layer's
+  speed), as layer times now alternate by about 1%.
+- Upstream tests that do not build with MSVC got minimal fixes: `small` (a Windows header macro) renamed in
+  `test_mcp_cad.cpp`, a raw string moved out of `CHECK` in `test_mcp_recording.cpp`. `curve_editor_gui_tests` still
+  fails to link on Windows (`catch_strnlen` defined twice) and was left alone.
+- Upstream slic3rutils tests that fail on Windows here and do not involve Forca code: `test_mcp_web.cpp` (two `^`
+  anchors match after a newline in MSVC's `std::regex`), `test_plugin_printer_asset.cpp` (different failures each
+  run), and `test_python_script_runner.cpp` / one `test_plugin_lifecycle.cpp` check that pass alone but fail after
+  other tests in the same process ("cannot schedule new futures after interpreter shutdown").
+- New upstream workflows (`mcp_sweep.yml`, `profile_library.yml` and others) stay deleted.
 
 ## 6. Regenerate the cosmetic layers
 

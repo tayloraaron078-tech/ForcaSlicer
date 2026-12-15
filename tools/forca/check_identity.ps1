@@ -79,10 +79,10 @@ $must = @(
     @('src/slic3r/GUI/GUI_App.cpp',                 'forca_merge_account_presets_into_default(app_config);'),
     @('src/slic3r/GUI/GUI_App.cpp',                 'if (FORCA_ORCA_CLOUD_ENABLED && is_editor() && m_last_config_version'),
     @('src/slic3r/GUI/MainFrame.cpp',               'if (FORCA_ORCA_CLOUD_ENABLED) // Forca: Sync Presets is Orca Cloud only'),
-    @('src/slic3r/GUI/Preferences.cpp',             'if (FORCA_ORCA_CLOUD_ENABLED) { // Forca: preset sync is Orca Cloud only'),
+    @('src/slic3r/GUI/Operations/PreferenceOps.cpp', '"Auto sync user presets (Printer/Filament/Process)")).shown = orca_cloud_on; // Forca'),
     @('src/slic3r/GUI/CreatePresetsDialog.cpp',     'FORCA_ORCA_CLOUD_ENABLED && // Forca: no Orca Cloud sync prompt'),
     @('src/slic3r/GUI/Plater.cpp',                  'if (FORCA_ORCA_CLOUD_ENABLED && wxGetApp().app_config->get_bool("show_shared_profiles_notification"))'),
-    @('src/slic3r/GUI/Preferences.cpp',             'if (FORCA_ORCA_CLOUD_ENABLED) { // Forca: the shared profiles live on Orca Cloud'),
+    @('src/slic3r/GUI/Operations/PreferenceOps.cpp', 'bool orca_cloud_on() { return FORCA_ORCA_CLOUD_ENABLED; }'),
     @('resources/web/homepage/index.html',          '<div id="OrcaAccount" class="AccountRow" style="display:none"'),
     @('tests/libslic3r/CMakeLists.txt',             'test_forca_preset_merge.cpp'),
     # B2: no update or profile checks against Orca's servers

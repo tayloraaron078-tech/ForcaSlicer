@@ -61,6 +61,7 @@ struct TexturedMesh;
 enum class ConversionType;
 
 class BuildVolume;
+struct DesignedToolpath;
 class Model;
 class ModelInstance;
 class ModelMaterial;
@@ -400,6 +401,13 @@ public:
     // Forca: the OpenSCAD file this object was rendered from, as JSON (OpenScadLink, libslic3r/ForcaOpenScad.hpp);
     // empty for any other object. Saved in the project 3MF (Metadata/forca_openscad.json).
     std::string             forca_openscad;
+    // Forca: a designed toolpath (docs/HLSD/designed-toolpaths.md): the template and its values as JSON
+    // (DesignedToolpathRecipe, libslic3r/GCode/DesignedToolpath.hpp), empty for any other object. The object's mesh is
+    // only the outline of the path; slicing its plate prints the path itself. The path the template made is kept
+    // beside it, but not in undo/redo or projects: the GUI makes it again from the recipe when it is missing.
+    std::string                              forca_toolpath;
+    std::shared_ptr<const DesignedToolpath>  forca_toolpath_path;
+    bool                    is_designed_toolpath() const { return !forca_toolpath.empty(); }
     // Instances of this ModelObject. Each instance defines a shift on the print bed, rotation around the Z axis and a uniform scaling.
     // Instances are owned by this ModelObject.
     ModelInstancePtrs       instances;
@@ -746,7 +754,7 @@ private:
             m_bounding_box_approx, m_bounding_box_approx_valid, 
             m_bounding_box_exact, m_bounding_box_exact_valid, m_min_max_z_valid,
             m_raw_bounding_box, m_raw_bounding_box_valid, m_raw_mesh_bounding_box, m_raw_mesh_bounding_box_valid,
-            cut_connectors, cut_id, forca_openscad);
+            cut_connectors, cut_id, forca_openscad, forca_toolpath);
     }
     template<class Archive> void load(Archive& ar) {
         ar(cereal::base_class<ObjectBase>(this));
@@ -759,7 +767,7 @@ private:
             m_bounding_box_approx, m_bounding_box_approx_valid, 
             m_bounding_box_exact, m_bounding_box_exact_valid, m_min_max_z_valid,
             m_raw_bounding_box, m_raw_bounding_box_valid, m_raw_mesh_bounding_box, m_raw_mesh_bounding_box_valid,
-            cut_connectors, cut_id, forca_openscad);
+            cut_connectors, cut_id, forca_openscad, forca_toolpath);
         std::vector<ObjectID> volume_ids2;
         std::transform(volumes.begin(), volumes.end(), std::back_inserter(volume_ids2), std::mem_fn(&ObjectBase::id));
         if (volume_ids != volume_ids2)
@@ -1210,6 +1218,8 @@ public:
     bool is_fdm_support_painted() const { return !this->supported_facets.empty(); }
     bool is_seam_painted() const { return !this->seam_facets.empty(); }
     bool is_mm_painted() const { return !this->mmu_segmentation_facets.empty(); }
+    // Whether multi-material painting covers every facet.
+    bool is_mm_painted_everywhere() const;
     bool is_fuzzy_skin_painted() const { return !this->fuzzy_skin_facets.empty(); }
     // [regional-supports fork]
     bool is_support_interface_region_painted() const { return !this->support_interface_region_facets.empty(); }
@@ -1909,6 +1919,9 @@ public:
     // overlap the others there. Keeps its height and the layout of its instances. Instances that have no
     // assembly pose yet start from their pose on the plate.
     void          set_assembly_pos(ModelObject *model_object, const std::vector<const ModelObject*> &ignore = {});
+    // ORCA: Places the copies of instance source_idx (the instances from first_copy on) in the assembly view:
+    // in the pose of their source, in a row to the right of everything else.
+    void          set_assembly_pos_of_copies(ModelObject *model_object, size_t source_idx, size_t first_copy);
     // Returns approximate axis aligned bounding box of this model.
     BoundingBoxf3 bounding_box_approx() const;
     // Returns exact axis aligned bounding box of this model.
@@ -2042,8 +2055,11 @@ bool model_has_multi_part_objects(const Model &model);
 // If the model has advanced features, then it cannot be processed in simple mode.
 bool model_has_advanced_features(const Model &model);
 
+// Deletion handles the base extruder separately because objects and modifiers use different fallbacks.
+void remap_model_filament_configs(Model &model, const std::map<int, int> &slots, bool include_extruder);
+
 // Remap the model's filament-slot references after a published-3MF import relocated
-// mixed-filament definitions onto new slot numbers: object/volume "extruder" configs and
+// mixed-filament definitions onto new slot numbers: base and per-feature filament assignments and
 // multi-material color-painting states (paint state stores the one-based slot number).
 // slot_relocations maps the author's zero-based slot number to its final zero-based slot;
 // entries are applied simultaneously (no chained lookups), untouched slots keep everything.
